@@ -153,7 +153,7 @@ def mat_galvanized(name, base=0.42):
     tc = nt.nodes.new("ShaderNodeTexCoord")
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
-    low = ramp(nt, sep.outputs["Z"], [(0.3, (0.45, 0.39, 0.31)), (0.95, (1, 1, 1))])   # metres above ground
+    low = ramp(nt, sep.outputs["Z"], [(0.3, (0.45, 0.39, 0.31)), (0.95, (1, 1, 1))])   # meters above ground
     mix2 = nt.nodes.new("ShaderNodeMix")
     mix2.data_type = "RGBA"
     mix2.blend_type = "MULTIPLY"
@@ -281,7 +281,7 @@ def apply_scale(o):
 
 
 def box(name, size, loc, material, rot=(0, 0, 0)):
-    """size (x, y, z), loc = bottom centre."""
+    """size (x, y, z), loc = bottom center."""
     bpy.ops.mesh.primitive_cube_add(size=1, location=(loc[0], loc[1], loc[2] + size[2] / 2), rotation=rot)
     o = bpy.context.object
     o.name = name
@@ -408,7 +408,7 @@ t.data.body = "DEPOT OFFICE"
 t.data.size = 0.11
 assign(t, M["signText"])
 
-# windows: frame, centre bar, glass, sill, lintel
+# windows: frame, center bar, glass, sill, lintel
 def window(cx, cy, normal):
     nx, ny = normal
     tx, ty = -ny, nx                        # along the wall
@@ -454,7 +454,7 @@ box("soffit", (2 * RW, 2 * RW, 0.03), (0, 0, EAVE - 0.02), M["fascia"])
 # gutters: one open half-round channel (125 mm) running round all four eaves with mitred corners, hung on the
 # fascia, rim just under the roof edge so the water drops in
 GR = 0.0625
-GC = RW + 0.03 + GR                       # centre line: fascia face + radius
+GC = RW + 0.03 + GR                       # center line: fascia face + radius
 GZ = EAVE + 0.105                         # rim height (top of the open channel)
 prof = bpy.data.curves.new("gutterProfile", "CURVE")
 prof.dimensions = "2D"
@@ -591,7 +591,7 @@ TN = Vector((-math.sin(PA), math.cos(PA), 0))
 
 
 def P(r, s, z):
-    """point at radius r, s metres along the wall, height z"""
+    """point at radius r, s meters along the wall, height z"""
     return RN * r + TN * s + Vector((0, 0, z))
 
 
@@ -697,8 +697,8 @@ import bmesh
 
 
 def image_mat(name, tex, tint=(1, 1, 1), metal_scale=1.0):
-    """Principled material reading a uwm texture set the way the game does: colour x tint, normal (OpenGL),
-    specular R = smoothness, G = AO (multiplied into colour), B = metalness."""
+    """Principled material reading a uwm texture set the way the game does: color x tint, normal (OpenGL),
+    specular R = smoothness, G = AO (multiplied into color), B = metalness."""
     m, nt, b = new_mat(name)
     def img(suffix, colorspace):
         n = nt.nodes.new("ShaderNodeTexImage")
@@ -763,7 +763,7 @@ def mesh_objects():
 
 
 def box_uv(o, size):
-    """Planar UVs in metres / tile size, picked per face from its normal (like a cube projection)."""
+    """Planar UVs in meters / tile size, picked per face from its normal (like a cube projection)."""
     me = o.data
     bm = bmesh.new()
     bm.from_mesh(me)

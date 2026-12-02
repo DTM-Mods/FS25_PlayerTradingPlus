@@ -119,7 +119,7 @@ def request(path):
         cy = fy + (i // 2) * 130
         label(d, cx, cy, name)
         field(d, cx, cy + 22, 410, val, active=on)
-    d.text((x0 + 30, fy + 300), "The discount box is greyed out: the buyer can't give themselves a discount.", font=font(18), fill=GREY, anchor="lm")
+    d.text((x0 + 30, fy + 300), "The discount box is grayed out: the buyer can't give themselves a discount.", font=font(18), fill=GREY, anchor="lm")
     d.rectangle([x0, y1 - 70, x1, y1], fill=BAR)
     buttons(d, x1 - 30, y1 - 35, [("ENTER", "SEND REQUEST"), ("ESC", "CANCEL")])
 

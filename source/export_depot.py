@@ -2,7 +2,7 @@
 
 Builds the scene with depot_look_v9.py (render calls left out), drops the preview-only objects (ground, Farma 400
 outline, cameras, light), turns curves/text into meshes with their modifiers applied, exports with the GIANTS
-exporter, then rewrites the materials to the game's buildingShader with our own texture sets (colour, normal,
+exporter, then rewrites the materials to the game's buildingShader with our own texture sets (color, normal,
 specular = smoothness / AO / metalness) - the same set-up the base-game Farma 400 uses with its own textures.
 
 Run: blender -b -P export_depot.py -- <outDir> <texSrcDir>
@@ -35,7 +35,7 @@ for ob in list(bpy.data.objects):
 # --- placeable structure -------------------------------------------------------------------------------------
 # One root "depot" holding everything; collisions for our tank / pump pad / office (the Farma 400 brings its own);
 # placement areas covering all three buildings. Blender (x, y) = game (x, -z).
-# Union footprint in game coords: x -12.5..10.5, z -21.5..7.2 (Farma 400 x -7..7 z -7..7, tank centre z -14.5
+# Union footprint in game coords: x -12.5..10.5, z -21.5..7.2 (Farma 400 x -7..7 z -7..7, tank center z -14.5
 # r 6.85, pump pad to x ~10.4, office x -12.25..-7.75 z -11..-6.5).
 from mathutils import Matrix, Vector as V
 BUILDING = {"i3D_static": True, "i3D_collision": True, "i3D_nonRenderable": True,
@@ -119,7 +119,7 @@ trig = empty("triggers", (0, 0, 0), depot)
 
 
 def trigger_box(name, centre, size, props):
-    """centre and size in game (x, y, z)"""
+    """center and size in game (x, y, z)"""
     o = collider(name, lambda: bpy.ops.mesh.primitive_cube_add(size=1, location=gp(centre[0], centre[2], centre[1]),
                                                                scale=(size[0], size[2], size[1])), props, trig)
     # physics shapes get their size in the mesh, not as a node scale
@@ -150,7 +150,7 @@ empty("officeMarker", gp(-13.3, -8.05, 0.0), trig)           # the shop-basket i
 empty("mapPosition", gp(0.0, -6.0, 0.0), trig)
 
 # Approved photo layout, 2026-10-26. In the photo, down = game -x and right = game +z.
-# Tank centre (0,-14.5), radius 6.85. Pit back is tangent to its near edge; left wall
+# Tank center (0,-14.5), radius 6.85. Pit back is tangent to its near edge; left wall
 # aligns with the tank's far-left z edge. Right wall leaves 2 m to office z=-11.0.
 pit = empty("manurePit", (0, 0, 0), depot)
 pad_root = empty("palletArea", (0, 0, 0), depot)
@@ -233,7 +233,7 @@ for ob in bpy.data.objects:
     if ob.type == "MESH" and ob.data.uv_layers and len(ob.data.uv_layers) < 2:
         ob.data.uv_layers.new(name="UVMap2", do_init=True)
 
-# the exporter reads Principled Base Color; keep the procedural ones' colour sensible
+# the exporter reads Principled Base Color; keep the procedural ones' color sensible
 FLAT = {"glass": (0.02, 0.035, 0.04), "lamp": (0.9, 0.85, 0.6), "slurry": (0.07, 0.05, 0.025),
         "signText": (0.03, 0.03, 0.03), "rubber": (0.02, 0.02, 0.02), "ridge": (0.22, 0.05, 0.025)}
 for m in bpy.data.materials:
@@ -242,7 +242,7 @@ for m in bpy.data.materials:
 # The exporter MERGES materials that look alike to it: same Principled Base Color (Box Truck lesson) and here
 # also the same image texture (all tinted steels share one painted-steel image, both concretes one concrete
 # image -> one material each). Our textured materials are rewritten after the export anyway, so strip their
-# nodes down to a Principled with its own plain colour.
+# nodes down to a Principled with its own plain color.
 for i, m in enumerate(sorted(bpy.data.materials, key=lambda m: m.name)):
     if not m.use_nodes or m.name in FLAT or "Principled BSDF" not in m.node_tree.nodes:
         continue

@@ -152,7 +152,7 @@ def mat_galvanized(name, base=0.42):
     tc = nt.nodes.new("ShaderNodeTexCoord")
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
-    low = ramp(nt, sep.outputs["Z"], [(0.3, (0.45, 0.39, 0.31)), (0.95, (1, 1, 1))])   # metres above ground
+    low = ramp(nt, sep.outputs["Z"], [(0.3, (0.45, 0.39, 0.31)), (0.95, (1, 1, 1))])   # meters above ground
     mix2 = nt.nodes.new("ShaderNodeMix")
     mix2.data_type = "RGBA"
     mix2.blend_type = "MULTIPLY"
@@ -280,7 +280,7 @@ def apply_scale(o):
 
 
 def box(name, size, loc, material, rot=(0, 0, 0)):
-    """size (x, y, z), loc = bottom centre."""
+    """size (x, y, z), loc = bottom center."""
     bpy.ops.mesh.primitive_cube_add(size=1, location=(loc[0], loc[1], loc[2] + size[2] / 2), rotation=rot)
     o = bpy.context.object
     o.name = name
@@ -407,7 +407,7 @@ t.data.body = "DEPOT OFFICE"
 t.data.size = 0.11
 assign(t, M["signText"])
 
-# windows: frame, centre bar, glass, sill, lintel
+# windows: frame, center bar, glass, sill, lintel
 def window(cx, cy, normal):
     nx, ny = normal
     tx, ty = -ny, nx                        # along the wall
@@ -526,7 +526,7 @@ TN = Vector((-math.sin(PA), math.cos(PA), 0))
 
 
 def P(r, s, z):
-    """point at radius r, s metres along the wall, height z"""
+    """point at radius r, s meters along the wall, height z"""
     return RN * r + TN * s + Vector((0, 0, z))
 
 

@@ -1,6 +1,6 @@
 """Our own tiling texture sets for the depot's tank and office (FS25 format), made from scratch with numpy.
 
-Each set: <name>_diffuse.png (sRGB colour), <name>_normal.png (tangent space, OpenGL / green = up, as the game's own
+Each set: <name>_diffuse.png (sRGB color), <name>_normal.png (tangent space, OpenGL / green = up, as the game's own
 normal maps measured on bricksGeneric_normal), <name>_specular.png (R = smoothness, G = baked AO, B = metalness, as
 read from the game's buildingShader: float3(1 - roughness, bakedAO, metalness)).
 Noise is built in frequency space, so every texture wraps seamlessly.
@@ -165,7 +165,7 @@ def panel(name, grime):
     col *= (1 - 0.32 * streak)[..., None]
     col = col * (1 - 0.18 * streak[..., None]) + srgb((120, 96, 70)) * 0.18 * streak[..., None]
     # lap seams on all four edges with bolt heads every 100 mm
-    seam = np.minimum(np.minimum(x, 1 - x) * PW, np.minimum(y, 1 - y) * PH)      # metres to the nearest edge
+    seam = np.minimum(np.minimum(x, 1 - x) * PW, np.minimum(y, 1 - y) * PH)      # meters to the nearest edge
     seam_band = np.clip(1 - (seam - 0.02) / 0.012, 0, 1)
     bolts = np.zeros((N, N))
     pitch = 0.10
@@ -218,7 +218,7 @@ def concrete():
     save("uwmConcrete", col, height, 5.0, smooth, 0.0)
 
 
-# ------------------------------------------------------------------ painted steel (1 m tile, colour set in the shader)
+# ------------------------------------------------------------------ painted steel (1 m tile, color set in the shader)
 def painted():
     peel = noise(5, 2)
     chips = np.clip((noise(9, 2) - 0.84) * 12, 0, 1)

@@ -1,5 +1,5 @@
 -- Player Trading+: our GUI image sheet (gui/uwm_ui.dds, drawn by previews/ui_atlas_v1.py) and the
--- UWM CO-OP theme colours. Every icon, tile and card fill on our pages is a white cell of the sheet, tinted.
+-- UWM CO-OP theme colors. Every icon, tile and card fill on our pages is a white cell of the sheet, tinted.
 -- (A button / bitmap tinted without an image of its own drew the whole game GUI atlas: in-game test 2026-10-28.)
 -- Author: PropaineX
 

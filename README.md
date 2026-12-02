@@ -121,15 +121,18 @@ be placed again.
 - `scripts/gui/` + `gui/` - the ESC page (UWMFrame), CO-OP window (UWMCoopDialog), form (UWMOrderDialog),
   seller's approve window (UWMApproveDialog), dialog steps (UWMWizard), image sheet (UWMGui, `uwm_ui.dds`)
 - `icon_PlayerTradingPlus.dds` - mod icon (`.png` = its source, drawn by `previews/icon_v7.py`)
-- `tests/` - headless tests (Lua 5.1 via the Python package `lupa`), not part of the mod
+- `docs/specs/` - the numbered requirements; `tests/` - headless tests (Lua 5.1 via the Python package `lupa`), not
+  part of the mod
 - `tools/build_zip.py` - builds the mod zip from the shipped files
 - `previews/` - mock-ups and the scripts that drew them; `source/` - depot model and texture sources
 - `DESIGN.md` - the design and the rules it follows
 
 ### Tests
 
-`python tests/run.py <folder with lupa> . tests` runs the trading scenarios; `python tests/check.py <folder with
-lupa> .` checks Lua syntax, XML and that every text key exists.
+`python tests/run_all.py` runs every offline test (Lua 5.1 through the Python package `lupa`): the trading scenarios,
+one test file per spec area, and the checks of modDesc.xml, the texts, depot.xml and depot.i3d. What the mod must do
+is written down as numbered requirements in `docs/specs/`; every test names the IDs it checks, and
+`python ../.github/ci/spec_coverage.py --strict` (DTM-Mods/.github) lists any requirement without a test.
 
 </details>
 

@@ -16,7 +16,7 @@ UWMDepot.SPEC = "spec_" .. tostring(g_currentModName) .. ".uwmDepot"
 -- every depot that is really placed (not the shop preview), on server and clients
 UWMDepot.placed = UWMDepot.placed or {}
 
--- the Farma 400's loading-pipe effect meshes: hidden unless loading (GE and the game show them as a grey tube)
+-- the Farma 400's loading-pipe effect meshes: hidden unless loading (GE and the game show them as a gray tube)
 UWMDepot.FARMA_EFFECT_NODES = {"pipeEffect", "pipeEffectSmoke"}
 UWMDepot.FARMA_FILENAME = "$data/placeables/unia/farma/farma400/farma400.i3d"
 -- its silo trigger, grain pit tip target, info trigger and AI spline (no silo script runs on them here)

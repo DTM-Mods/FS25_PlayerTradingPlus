@@ -22,7 +22,7 @@ def spaced(d, xy, text, fnt, fill, spacing=3):
         d.text((x, y), c, font=fnt, fill=fill, anchor="lm")
         x += d.textlength(c, font=fnt) + spacing
 
-# small line icons, drawn in the tile (cx, cy = tile centre)
+# small line icons, drawn in the tile (cx, cy = tile center)
 def icon_invoice(d, cx, cy, c):          # a bill with a dollar
     d.rounded_rectangle([cx - 13, cy - 17, cx + 13, cy + 17], 3, outline=c, width=3)
     d.line([cx - 7, cy - 8, cx + 7, cy - 8], fill=c, width=2)

@@ -280,7 +280,7 @@ def apply_scale(o):
 
 
 def box(name, size, loc, material, rot=(0, 0, 0)):
-    """size (x, y, z), loc = bottom centre."""
+    """size (x, y, z), loc = bottom center."""
     bpy.ops.mesh.primitive_cube_add(size=1, location=(loc[0], loc[1], loc[2] + size[2] / 2), rotation=rot)
     o = bpy.context.object
     o.name = name
@@ -407,7 +407,7 @@ t.data.body = "DEPOT OFFICE"
 t.data.size = 0.11
 assign(t, M["signText"])
 
-# windows: frame, centre bar, glass, sill, lintel
+# windows: frame, center bar, glass, sill, lintel
 def window(cx, cy, normal):
     nx, ny = normal
     tx, ty = -ny, nx                        # along the wall

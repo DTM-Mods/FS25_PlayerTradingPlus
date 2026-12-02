@@ -30,19 +30,19 @@ Digestate (`DIGESTATE`) could be added later on the slurry point if wanted (not 
 - **Either side starts:** the seller sends a *bill* (offer) or the buyer sends an *order*. The other farm accepts or
   declines. **Only the farm manager** of each farm can send, accept, decline or cancel (user's rule, 2026-10-23).
   Other players on the farm can view the invoices, nothing more. Checked on the server with
-  `farm:isUserFarmManager(userId)` for the player who sent the request (the client only greys out the buttons).
+  `farm:isUserFarmManager(userId)` for the player who sent the request (the client only grays out the buttons).
   **Once the invoice is paid, anyone on the buying farm can do the hauling** (load out at the building) (user's
   rule, 2026-10-23). Before it is paid, nobody can load.
 - Fields: good, liters, price per 1,000 L (free; the current market sell price is shown next to it as a guide),
   and for electricity the buyer's receiving productions.
 - **One-off or recurring**, chosen per invoice. Recurring = a standing contract: "X L every in-game day / week
   at $Y", runs until either side cancels.
-- States: Pending -> Accepted -> (Delivering) -> Done, or Declined / Cancelled / Failed (e.g. seller short of stock or
+- States: Pending -> Accepted -> (Delivering) -> Done, or Declined / Canceled / Failed (e.g. seller short of stock or
   buyer short of money; partial deliveries are billed for what was actually delivered).
 - Payment:
   - Manure / slurry: the buyer pays the full invoice when it is accepted (contracts: each period), because hauling
     only opens after payment. If the trade ends with liters never handed over (seller short of stock, invoice
-    cancelled), the buyer gets back the money for the liters not loaded.
+    canceled), the buyer gets back the money for the liters not loaded.
   - Electricity: paid as it is delivered (delivery is instant), only for what actually arrived.
   - Shows in the finance page as its own income/expense rows.
 
@@ -165,9 +165,9 @@ and loading stops when the paid liters are collected or the seller's stock runs 
 - **Reserve:** a tick box the buyer can choose. When ticked, the paid liters are held for the buyer: the seller
   can't load out, sell or otherwise take their stock below the reserved amount until the buyer has collected or
   the invoice ends. Not ticked = the seller's stock stays free to use.
-- **Shortfall:** if the buyer collects less than was paid for (stock ran out, invoice cancelled), the money for
+- **Shortfall:** if the buyer collects less than was paid for (stock ran out, invoice canceled), the money for
   the missing liters is refunded to the buyer automatically.
-- **No time limit to collect:** a paid invoice stays open until it is collected or cancelled (confirmed).
+- **No time limit to collect:** a paid invoice stays open until it is collected or canceled (confirmed).
 
 Reserve, implementation note: blocks the seller's own load triggers, sales and production use of that fill type
 below the reserved level. Manure/slurry that the seller's animals keep adding is never blocked.

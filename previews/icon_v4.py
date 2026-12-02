@@ -40,7 +40,7 @@ def puddle(dr, c):
     for box in [(196, 270, 330, 322), (210, 258, 300, 300), (262, 262, 326, 304), (188, 282, 252, 322)]:
         dr.ellipse(box, fill=c)
 glow(puddle, (92, 66, 32, 255), blur=8)
-d.ellipse([214, 272, 300, 300], fill=(112, 82, 42, 255))           # wet centre
+d.ellipse([214, 272, 300, 300], fill=(112, 82, 42, 255))           # wet center
 d.ellipse([226, 276, 262, 286], fill=(185, 150, 100, 255))         # shine
 for x, y, r in [(286, 284, 7), (246, 300, 5), (304, 300, 4)]:      # bubbles
     d.ellipse([x - r, y - r, x + r, y + r], outline=(170, 135, 85, 255), width=3)

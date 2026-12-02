@@ -12,7 +12,7 @@ from PIL import Image
 
 src = np.asarray(Image.open(sys.argv[1]).convert("RGB")).astype(float)
 h, w, _ = src.shape
-# GE's viewport background: one flat grey, taken from the corners (the camera label sits bottom left)
+# GE's viewport background: one flat gray, taken from the corners (the camera label sits bottom left)
 bg = np.median(np.concatenate([src[:20, :20].reshape(-1, 3), src[:20, -20:].reshape(-1, 3), src[-20:, -20:].reshape(-1, 3)]), axis=0)
 dist = np.abs(src - bg).max(axis=2)
 alpha = np.clip((dist - 4) / 10, 0, 1)

@@ -1,8 +1,8 @@
 """Converts the depot texture sets (make_textures.py output) to DDS for the game, plus the derived maps the
-i3d uses: painted-steel colour maps pre-tinted per part (same tints as the previews), a lighter concrete for
+i3d uses: painted-steel color maps pre-tinted per part (same tints as the previews), a lighter concrete for
 sills/lintels, and the yellow/black bollard stripes. Full mip chain (Pillow writes only the top level, so levels
 are joined under one header - the same way as the mod icon). Release sizes: at most 1024 px (the textures tile
-every 1-2 m, so that is ~500 px per metre); colour and specular maps DXT1 (no alpha), normal maps DXT5.
+every 1-2 m, so that is ~500 px per meter); color and specular maps DXT1 (no alpha), normal maps DXT5.
 
 Usage: python -I make_dds.py <texSrcDir> <outTexDir>
 """
