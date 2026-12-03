@@ -142,6 +142,28 @@ open(F.BILL)
 form:onListSelectionChanged(form.goodsList, 1, 2)
 check("FORM-014 the price starts again when the goods change", form.priceInput.text == "20" and form.priceHint.text == "The game's price: 20 per 1,000 liters")
 
+-- FORM-022: the rows of the farm and goods lists
+open(F.BILL)
+local cell = El("cell")
+form:populateCellForItemInSection(form.farmList, 1, 2, cell)
+check("FORM-022 a farm row: its name and the farm icon", cell:getAttribute("name").text == "Farm3" and cell:getAttribute("icon").uwmIcon == "farm")
+cell = El("cell")
+form:populateCellForItemInSection(form.goodsList, 1, 2, cell)
+check("FORM-022 a goods row: name, icon, the game's price per 1,000, no arrow", cell:getAttribute("name").text == "Slurry"
+    and cell:getAttribute("icon").uwmIcon == "slurry" and cell:getAttribute("price").text == "20 / 1,000 l" and cell:getAttribute("arrow").visible == false,
+    cell:getAttribute("price").text)
+cell = El("cell")
+form:populateCellForItemInSection(form.goodsList, 1, 4, cell)
+check("FORM-022 the Bulk row before a pick: Bulk, Choose..., the bulk icon and an arrow", cell:getAttribute("name").text == T("uwm_form_bulk")
+    and cell:getAttribute("price").text == "Choose..." and cell:getAttribute("icon").uwmIcon == "bulk"
+    and cell:getAttribute("arrow").visible == true and cell:getAttribute("arrow").uwmIcon == "arrow")
+form.palletFillType = FT.HONEY
+cell = El("cell")
+form:populateCellForItemInSection(form.goodsList, 1, 5, cell)
+check("FORM-022 the Pallet row after a pick names the good", cell:getAttribute("name").text == T("uwm_form_pallet")
+    and cell:getAttribute("price").text == "HONEY" and cell:getAttribute("icon").uwmIcon == "pallet")
+form.palletFillType = nil
+
 -- FORM-017 / FORM-019 / FORM-020
 open(F.BILL)
 form.farmIndex = 1

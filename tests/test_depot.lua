@@ -146,6 +146,8 @@ check("DEPOT-041 a second depot is refused in the shop", select(2, UWMDepot.canB
     and not UWMDepot.canBuy(d4, function() return true end))
 local gameSays = {UWMDepot.canBuy(d4, function() return false, "not enough money" end)}
 check("DEPOT-041 the game's own refusal comes first", gameSays[1] == false and gameSays[2] == "not enough money")
+check("DEPOT-041 when placing, the depot's refusal comes first", select(2, UWMDepot.getCanBePlacedAt(d4, function() return false, "slope" end, 0, 0, 0, 1))
+    == T("uwm_warning_oneDepot"))
 check("DEPOT-041 placing is refused too", select(2, UWMDepot.getCanBePlacedAt(d4, function() return true end, 0, 0, 0, 1)) == T("uwm_warning_oneDepot"))
 M.allowMultipleDepots = true
 check("DEPOT-041 the admin's setting allows more", UWMDepot.canBuy(d4, function() return true end) == true

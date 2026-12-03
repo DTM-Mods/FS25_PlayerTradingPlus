@@ -46,6 +46,12 @@ back.run = function() end
 back:readStream(0, nil)
 check("NET-002 none given: discount -1 on the wire, none read back; no invoice, order or productions", back.data.discountPercent == nil
     and back.data.invoice == nil and back.data.listing == nil and back.data.targets == nil and back.data.reserve == false and #stream == 0)
+stream = {}
+UWMRequestEvent.new(A.ACCEPT, {invoiceId = 3, discountPercent = 0}):writeStream(0, nil)
+back = UWMRequestEvent.emptyNew()
+back.run = function() end
+back:readStream(0, nil)
+check("NET-002 a discount of 0 travels as 0, not as none", back.data.discountPercent == 0 and #stream == 0, tostring(back.data.discountPercent))
 -- NET-003
 local ids = UWMRequestEvent.getUniqueIds({places[1], {}, {getUniqueId = function() return nil end}, places[2]})
 check("NET-003 objects that give no unique id are left out", #ids == 2 and ids[1] == places[1].uid and ids[2] == places[2].uid)

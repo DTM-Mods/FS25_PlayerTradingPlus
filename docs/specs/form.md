@@ -24,8 +24,8 @@ invoice, approve a request (the Approve window) and trade on a standing order.
   the hint shows the game's price.
 - **FORM-015** Only a bill and a sell order have a discount box; on a request it reads "Seller sets it" and is off.
 - **FORM-016** A standing order has a set amount and no repeat: its amount and repeat buttons are off. On an invoice the
-  amount button switches between a set amount and "All in stock", the repeat button between one-off, every day and
-  every week, and pallet goods switch the pallet size between 1,000 and 5,000 liters.
+  amount button switches between a set amount and "All in stock" and the repeat button between one-off, every day and
+  every week. For pallet goods (invoice or standing order) the pallet size switches between 1,000 and 5,000 liters.
 - **FORM-017** The pickup box shows the first depot's name (else "Player Trading+ Depot"), owner "Community" and the
   pickup point: pallet pad, delivered directly (electricity), manure pit entrance, Farma silo pipe (bulk) or slurry
   lane. With a seller it adds the seller's stock, the goods at the depot for sale (depot goods) or already reserved
@@ -38,6 +38,9 @@ invoice, approve a request (the Approve window) and trade on a standing order.
   invoice (`uwm_error_badAmount`), no price of 0 or more (`uwm_error_badPrice`), a discount outside 0 to under 100
   (`uwm_error_badDiscount`). Numbers may have spaces, commas and apostrophes.
 - **FORM-021** Send closes the form and starts the confirm steps; a refused form stays open and sends nothing.
+- **FORM-022** A farm row shows the farm's name with the farm icon. A goods row shows the good's name, its icon and the
+  game's price per 1,000; the Bulk and Pallet rows show "Bulk" / "Pallet", the good picked (or "Choose...") and an
+  arrow.
 
 ## Confirm steps
 - **FORM-030** A bill goes straight to the confirm box; a request first asks for the buyer's electricity productions;
@@ -53,7 +56,8 @@ invoice, approve a request (the Approve window) and trade on a standing order.
 - **FORM-034** The productions list shows "Done (<n> picked)" and every electricity user of the farm marked with its
   place in the order picked ("[1] ", "[  ] " when not picked); picking toggles it (at most 32); Done with none picked
   says `uwm_error_noTargets`, and a farm without such productions is told so at once.
-- **FORM-035** A buyer of goods that use neither electricity nor the depot is asked whether to reserve them.
+- **FORM-035** A buyer of goods that use neither electricity nor the depot is asked whether to reserve them (every good
+  the mod trades today is electricity or uses the depot, so the question doesn't come up in the game).
 
 ## Accepting
 - **FORM-040** Accept on an invoice the farm buys asks for its productions (electricity) and shows the confirm box with
@@ -74,7 +78,7 @@ invoice, approve a request (the Approve window) and trade on a standing order.
 ## Trading on a standing order
 - **FORM-060** The amount box suggests the most the farm can trade: what is left (buying), or the smaller of what is
   left and the farm's free stock (selling), rounded down; the prompt shows what is left, the price and, when selling,
-  the farm's free stock.
+  that suggestion as "You have <amount> free in stock".
 - **FORM-061** An amount of 0 or less, or more than is left, is refused with a message; buying electricity then asks for
   the productions.
 - **FORM-062** The confirm box reads "Buy <amount> of <good> from <farm> for <money>" or "Sell ... to ...", then the

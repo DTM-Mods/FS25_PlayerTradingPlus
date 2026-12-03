@@ -36,9 +36,11 @@ and how stock held for buyers is protected from the seller's own vehicles and th
 - **GOODS-031** At an ordinary loading station of the farm (server), the farm's own vehicles can't load held stock:
   the amount is cut to the free stock, and nothing loads when none is free. Other farms' vehicles, and the mod's own
   moves, are not cut.
-- **GOODS-032** While the game's production chain sells or distributes output automatically, each production point of a
-  farm with held stock shows the game only the free part (fill level and capacity less what is held); what the game
-  sets is written back with the held part added, so held electricity is neither sold nor paid for.
+- **GOODS-032** While the game's production chain sells or distributes output automatically, the held stock of each of
+  the mod's three goods (GOODS-030) is counted against the farm's storages it comes out of (GOODS-011), in order, and
+  each production point whose storage holds some of it shows the game only the free part (fill level and capacity less
+  what is held); what the game sets is written back with the held part added, so held electricity is neither sold nor
+  paid for.
 - **GOODS-033** After that update every production point has its real storage again and the update's results are
   returned unchanged; on a client or without a manager the update runs as the game's own.
 - **GOODS-034** The production sale hook is installed once per game run and calls the latest handler.

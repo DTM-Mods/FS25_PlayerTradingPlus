@@ -204,7 +204,7 @@ check("PICK-001 before paying: buyer may not load at the depot", not pitStation:
 order(20, 1, 2, FillType.LIQUIDMANURE, UWMInvoice.AMOUNT.FIXED, 10000, 33, 0, true)
 inv = last(); M:handleRequest(A.ACCEPT, 10, {invoiceId = inv.id})
 check("PICK-001 after paying: buyer may load at the depot", pitStation:getIsFillAllowedToFarm(2))
-check("PICK-020 but not at the seller's own pit any more", not barnStation:getIsFillAllowedToFarm(2)
+check("PICK-020 but not at the seller's own pit anymore", not barnStation:getIsFillAllowedToFarm(2)
     and barnStation:addFillLevelToFillableObject(newTanker(2, 999), 1, FillType.LIQUIDMANURE, 500) == 0)
 local list = pitStation:getAllFillLevels(2)
 check("PICK-003 R list shows only the paid slurry, 10000 l", near(list[FillType.LIQUIDMANURE] or 0, 10000) and list[FillType.MANURE] == nil)
@@ -467,7 +467,7 @@ farms[2].money = 100
 ok, key = M:handleRequest(A.LEAVE_DEPOT, 20, {})
 check("MEMB-020 a suspended member can leave", ok, key)
 check("MEMB-021 debt 450 taken: 100 -> -350, owner +450", near(farms[2].money, -350) and near(farms[1].money, 10450), farms[2].money)
-check("MEMB-022 nothing owed any more, not suspended, 6 months wait", M.members[2].arrears == 0 and not M.members[2].suspended
+check("MEMB-022 nothing owed anymore, not suspended, 6 months wait", M.members[2].arrears == 0 and not M.members[2].suspended
     and M.members[2].rejoinWait == 6)
 local told = false
 for _, n in ipairs(notifications) do if n == "2:uwm_notify_depotDebtTaken" then told = true end end

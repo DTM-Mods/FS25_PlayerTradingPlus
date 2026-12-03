@@ -60,7 +60,7 @@ check("INV-010 bill: the server takes it as a normal invoice", ok and M.invoices
 dialogLog, sent = {}, {}
 UWMWizard.startForm(form(F.REQUEST, 2, FillType.LIQUIDMANURE, nil, 6, 0, true))
 d = lastDialog()
-check("FORM-030 request: no reserve question any more, straight to the confirm box", d.kind == "yesno")
+check("FORM-030 request: no reserve question anymore, straight to the confirm box", d.kind == "yesno")
 d.args[1](d.args[2], true)
 r = sent[1]
 check("FORM-032 request: sends CREATE seller 2 -> buyer 1, all of it", r ~= nil and r.data.invoice.sellerFarmId == 2

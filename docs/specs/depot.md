@@ -51,7 +51,8 @@ on the map there is no trading (MEMB-001).
 - **DEPOT-040** Placed depots (after placing is finished) count, in placing order; deleted or marked-for-deletion ones
   don't. A placed or deleted depot tells the manager (MEMB-012, NET-031).
 - **DEPOT-041** While a depot stands on the map, the shop refuses to sell or place another one with the text
-  `uwm_warning_oneDepot`, unless the server admin allowed more (MEMB-050); the game's own refusal comes first.
+  `uwm_warning_oneDepot`, unless the server admin allowed more (MEMB-050). When buying, the game's own refusal comes
+  first; when placing, this one does.
 - **DEPOT-042** The pallet pad used for new pallets is the first placed depot that has one.
 - **DEPOT-043** The depot's specialization data is found under its mod name, or by its ending `.uwmDepot` when the mod
   runs under another name.

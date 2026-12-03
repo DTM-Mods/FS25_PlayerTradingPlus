@@ -148,7 +148,7 @@ Changelog 1.0.0.2:
         <text name="uwm_depot_optionRequest"><en>Ask to join the depot</en></text>
         <text name="uwm_depot_optionLeave"><en>Leave the depot (no rejoining for %d months)</en></text>
         <text name="uwm_depot_left"><en>Left the depot: your farm can ask to rejoin in %d month(s)</en></text>
-        <text name="uwm_confirm_leaveDepot"><en>Leave the depot? Your farm can't send or accept invoices any more and can't ask to rejoin for %d months. Paid invoices can still be collected. Anything your farm owes the depot is taken from its account now, even if that leaves it in the red.</en></text>
+        <text name="uwm_confirm_leaveDepot"><en>Leave the depot? Your farm can't send or accept invoices anymore and can't ask to rejoin for %d months. Paid invoices can still be collected. Anything your farm owes the depot is taken from its account now, even if that leaves it in the red.</en></text>
         <text name="uwm_depot_optionPay"><en>Pay what you owe (%s)</en></text>
         <text name="uwm_depot_optionMultiple"><en>Server: allow more than one depot on the map</en></text>
         <text name="uwm_depot_optionOneOnly"><en>Server: allow only one depot on the map</en></text>

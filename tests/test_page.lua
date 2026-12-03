@@ -505,4 +505,71 @@ farms[1].managers = {}
 check("PAGE-074 in singleplayer the player is the manager", UWM.getLocalIsManager())
 farms[1].managers = {[10] = true}
 
+-- PAGE-016 / PAGE-029 / PAGE-063 / PAGE-075: picking a card, drawing the cards, Details, listening while open
+world()
+g_currentMission.missionDynamicInfo.isMultiplayer = true
+g_currentMission.getFarmId = function() return 1 end
+g_currentMission.playerUserId = 10
+silo(1, {[FT.LIQUIDMANURE] = 50000})
+silo(2, {[FT.LIQUIDMANURE] = 50000})
+local _, _, in1 = send(20, {liters = 100})
+local _, _, in2 = send(20, {liters = 200})
+local _, _, sellOrder = post(20, {liters = 300, price = 4})
+local _, _, mine = post(10, {liters = 500, price = 2})
+req(30, A.TRADE_LISTING, {listingId = mine.id, liters = 100})
+local dealInv = lastInvoice()
+frame = newFrame()
+frame:initialize()
+frame:showTab(UWMFrame.TAB_INCOMING)
+frame:onListSelectionChanged(frame.invoiceList, 1, 2)
+check("PAGE-016 picking a card in the shown list selects it and sets its buttons", frame.selected == in1
+    and frame.mainButtonInfo.text == T("uwm_button_accept") and frame.secondButtonInfo.text == T("uwm_button_decline"))
+frame:onListSelectionChanged(frame.marketList, 1, 1)
+check("PAGE-016 a pick in a list that isn't shown changes nothing", frame.selected == in1)
+local function drawn(list, index)
+    local c = El("cell")
+    frame:populateCellForItemInSection(list, 1, index, c)
+    return c
+end
+local cell = drawn(frame.invoiceList, 1)
+local want = UWMFrame.getInvoiceCard(in2, 1)
+check("PAGE-029 an INCOMING card: icon, title, line, status in its color, amount", cell:getAttribute("icon").uwmIcon == want.icon
+    and cell:getAttribute("title").text == want.title and cell:getAttribute("sub").text == want.sub
+    and cell:getAttribute("status").text == want.status and cell:getAttribute("status").textColor[1] == UWMGui.COLOR.greenLight[1]
+    and cell:getAttribute("amount").text == want.amount and want.title == "Slurry  -  200")
+frame:showTab(UWMFrame.TAB_BOARD, UWMFrame.SUB_MARKET)
+cell = drawn(frame.marketList, 1)
+check("PAGE-029 MARKET: standing order cards", cell:getAttribute("title").text == UWMFrame.getListingCard(sellOrder, 1).title
+    and cell:getAttribute("amount").text == "4 / 1,000 l")
+cell = drawn(frame.dealsList, 1)
+check("PAGE-029 the open deals: invoice cards", cell:getAttribute("title").text == "Slurry  -  100"
+    and cell:getAttribute("title").text == UWMFrame.getInvoiceCard(dealInv, 1).title)
+frame:showTab(UWMFrame.TAB_BOARD, UWMFrame.SUB_MY_ORDERS)
+cell = drawn(frame.boardList, 1)
+check("PAGE-029 MY ORDERS: standing order cards", cell:getAttribute("title").text == UWMFrame.getListingCard(mine, 1).title
+    and cell:getAttribute("status").text == T("uwm_listing_open"))
+frame:showTab(UWMFrame.TAB_BOARD, UWMFrame.SUB_MY_DEALS)
+cell = drawn(frame.boardList, 1)
+check("PAGE-029 MY DEALS: invoice cards", cell:getAttribute("title").text == "Slurry  -  100")
+dialogLog = {}
+frame.selected = in1
+frame:onClickDetails()
+check("PAGE-063 Details shows the invoice's Details in an info box", lastDialog().kind == "info" and lastDialog().args[1] == UWMFrame.getDetailsText(in1, 1))
+frame.selected = sellOrder
+frame:onClickDetails()
+check("PAGE-063 ... and a standing order's", lastDialog().args[1] == UWMFrame.getListingDetailsText(sellOrder, 1))
+local subs2, unsubscribed = {}, nil
+g_messageCenter.subscribe = function(_, msg, fn, target) table.insert(subs2, {msg = msg, target = target}) end
+g_messageCenter.unsubscribeAll = function(_, target) unsubscribed = target end
+frame:onFrameOpen()
+frame:onFrameOpen()
+send(20, {liters = 50})
+M:raiseChanged()
+check("PAGE-075 while open: redrawn on a change, listening for money", #frame.lists.incoming == 3 and #M.listeners == 1
+    and subs2[1].msg == MessageType.MONEY_CHANGED and subs2[1].target == frame)
+frame:onFrameClose()
+send(20, {liters = 60})
+M:raiseChanged()
+check("PAGE-075 closed: no more redraws, unsubscribed", #frame.lists.incoming == 3 and #M.listeners == 0 and unsubscribed == frame)
+
 return done()

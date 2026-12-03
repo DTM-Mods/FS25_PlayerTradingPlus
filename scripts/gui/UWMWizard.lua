@@ -334,7 +334,7 @@ function UWMWizard:askRepeat()
     end, getText("uwm_wizard_title"), getText("uwm_wizard_repeat"), options)
 end
 
--- the receiving productions (electricity). Manure / slurry needs no choice any more: the seller's goods wait in the
+-- the receiving productions (electricity). Manure / slurry needs no choice anymore: the seller's goods wait in the
 -- depot for the buyer (user's rule 2026-10-28), so there is nothing left to reserve.
 function UWMWizard:askBuyerOptions(onDone)
     if self.invoice.fillTypeIndex == FillType.ELECTRICCHARGE then

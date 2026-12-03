@@ -63,7 +63,7 @@ a farm ends it. All of this runs on the server.
   the other way round; amounts under half a cent are not booked. On a prepaid invoice (a deal on a standing buy order)
   the seller is paid without charging the buyer again. The invoice keeps the money paid, less refunds.
 - **INV-034** A successful period clears the invoice's problem text.
-- **INV-035** A running one-off is done when it is electricity (delivered at once) or when nothing is owed any more; the
+- **INV-035** A running one-off is done when it is electricity (delivered at once) or when nothing is owed anymore; the
   finish day is recorded and both farms get a receipt (MSG-021).
 
 ## Declining, ending, deleting

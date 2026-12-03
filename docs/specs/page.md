@@ -25,6 +25,8 @@ footer the buttons for the selected card. Every player sees the page; only the f
   standing orders.
 - **PAGE-015** Each list that is empty shows its empty text (`uwm_empty_invoices`, `uwm_empty_market`,
   `uwm_empty_openDeals`, `uwm_empty_myOrders`, `uwm_empty_myDeals`).
+- **PAGE-016** Picking a card in the list that is shown makes it the selection and sets the buttons for it (PAGE-050); a
+  pick in a list that isn't shown changes nothing.
 
 ## Invoice texts
 - **PAGE-020** Invoice numbers read "UWM-001", standing order numbers "SO-001", days "Day <n>".
@@ -38,8 +40,9 @@ footer the buttons for the selected card. Every player sees the page; only the f
   delivered" for electricity, "<amount> to collect" while more than 0.5 liters are owed, else "Active"; finished:
   "Done", "Declined" or "Ended" with the collected amount when there is one; followed by "reserved" (unless done),
   "<money> refunded" and the problem text of a running invoice, joined by ", ".
-- **PAGE-025** The status color in rows: orange when waiting for this farm (none when it sent it); running: orange with
-  a problem or liters to collect, else green; finished: gray.
+- **PAGE-025** The status color of an invoice's table row (the page's older layout: the script still builds the rows,
+  the page draws cards, PAGE-029): orange when waiting for this farm (none when it sent it); running: orange with a
+  problem or liters to collect, else green; finished: gray.
 - **PAGE-026** An invoice card has the good's icon, the title "<good>  -  <amount>" ("... on pallets" for pallet
   goods), a line with the number, "from <farm>" / "to <farm>", the day, the repeat, "<percent> % off" with a discount
   and the pickup point for depot goods, the status and the amount.
@@ -47,12 +50,19 @@ footer the buttons for the selected card. Every player sees the page; only the f
   orange with a problem or liters to collect, else blue; finished: dim.
 - **PAGE-028** The goods icons are power (electricity), slurry, manure, pallet (pallet goods) and bulk (everything
   else), cells of the mod's image sheet `gui/uwm_ui.dds` (64 x 64 cells, 8 per row).
+- **PAGE-029** The lists draw cards: INCOMING, OUTGOING, MY DEALS and the open deals invoice cards (PAGE-026), MARKET
+  and MY ORDERS standing order cards (PAGE-043); a card gets its icon, title, line, status in its status color and
+  amount.
 
 ## Summary cards
 - **PAGE-030** The four summary cards show: invoices waiting for this farm's answer, this farm's running invoices, the
-  liters at the depot for this farm to collect, and this farm's goods in the depot for sale; with their texts.
+  liters at the depot for this farm to collect, and the liters in the depot for this farm's sales (its invoices as the
+  seller and its standing orders: for sale, or sold and not collected yet); with their texts.
 
 ## Standing order texts
+The rows of PAGE-040 to PAGE-042 are the table layout the page had before its cards: the script still builds them, the
+page draws cards (PAGE-029).
+
 - **PAGE-040** A market row reads farm, "For sale" / "Wanted", good, left, of, price and what is held ("Stock" /
   "Money"); green for sell orders, orange for buy orders.
 - **PAGE-041** A MY ORDERS row reads number, kind, good, left ("-" when finished), of, deals, price and "Open",
@@ -94,6 +104,7 @@ footer the buttons for the selected card. Every player sees the page; only the f
   for "all in stock" from what was paid.
 - **PAGE-062** A standing order's Details list: number and good, who sells or wants it, total, price, discount, left,
   traded amount and deals, money, the stock or money held while open, status, day posted and day finished.
+- **PAGE-063** Details shows the selected invoice's or standing order's Details text in the game's info box.
 
 ## Depot header and button
 - **PAGE-070** The header shows the farm's depot status: no depot; nothing for the spectators; owner with the share;
@@ -106,3 +117,5 @@ footer the buttons for the selected card. Every player sees the page; only the f
 - **PAGE-073** The player is the admin in singleplayer, on the server, or as the master user.
 - **PAGE-074** The header shows the farm's balance (updated when money changes) and whether the player is the farm
   manager.
+- **PAGE-075** While the page is open it redraws whenever the invoices, standing orders or memberships change and
+  updates the balance when money changes; closing the page stops both.
