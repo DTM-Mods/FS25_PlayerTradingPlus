@@ -231,6 +231,11 @@ def run(mod, verbose=False):
                 missing_cb.append(f"{xml_name}: {cb}")
     check("PAGE-056 every callback in the GUI XML exists in its script", not missing_cb, missing_cb)
 
+    # ORD-021: deleting an open standing order is refused with a text that names standing orders too
+    check("ORD-021 uwm_error_notFinished names invoices and standing orders",
+          texts.get("uwm_error_notFinished") == "Only finished invoices and standing orders can be deleted.",
+          texts.get("uwm_error_notFinished"))
+
     # PAGE-059: the Delete finished box's text doesn't name only invoices
     frame_xml = ET.parse(mod / "gui" / "UWMFrame.xml").getroot()
     clear_texts = [e.get("text") for e in frame_xml.iter("Text") if e.get("profile") == "uwm_clearText"]

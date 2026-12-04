@@ -44,7 +44,8 @@ normal invoice, already paid. The order counts down to complete. All of this run
 - **ORD-020** Only the poster withdraws (`uwm_error_notYourListing`) an open order (`uwm_error_listingClosed`): a buy
   order gives back the money held for what is left (as "Player trade sales"), a sell order sends its unsold goods home
   (GOODS-042); deals already made stay. Result `uwm_result_listingWithdrawn`.
-- **ORD-021** Only the poster deletes (`uwm_error_notYourListing`) a finished order (`uwm_error_notFinished`); it is
+- **ORD-021** Only the poster deletes (`uwm_error_notYourListing`) a finished order (`uwm_error_notFinished`, whose
+  text names invoices and standing orders: "Only finished invoices and standing orders can be deleted."); it is
   removed (`uwm_result_listingDeleted`).
 - **ORD-022** A request for an order that doesn't exist is refused with `uwm_error_unknownListing`.
 - **ORD-023** An open buy order holds the price of what is left; an open electricity sell order holds what is left of

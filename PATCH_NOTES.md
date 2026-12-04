@@ -12,6 +12,7 @@
 - Declined and ended invoices no longer say "reserved"; they hold nothing for the buyer.
 - The depot's shop text names everything collected there: slurry, manure, bulk goods and pallets (it named only slurry
   and manure).
+- The message when an open standing order can't be deleted now names standing orders, not only invoices.
 - Behind the scenes: the unused "reserve the liters?" question and the table rows of the page's older layout were
   removed.
 

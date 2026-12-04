@@ -26,7 +26,8 @@ Changelog 1.0.0.4:
 - Fixed: a discount typed with a percent sign, such as "5 %", in the form for a new invoice or standing sell order was dropped (no discount); it now counts, and a discount that isn't a number is refused instead.
 - The "Delete finished" box on the page now reads "Delete all finished": it deletes finished standing orders too, not only invoices.
 - Declined and ended invoices no longer say "reserved".
-- The depot's shop text names everything collected there: slurry, manure, bulk goods and pallets.]]></en>
+- The depot's shop text names everything collected there: slurry, manure, bulk goods and pallets.
+- The message when an open standing order can't be deleted now names standing orders, not only invoices.]]></en>
         <de><![CDATA[Kategorie: Produktion > Verkaufsstellen (Community Depot)
 Preis: 268.000 €
 Monatliche Unterhaltskosten: 268 €, zu gleichen Teilen auf Besitzer und Mitgliedshöfe des Depots verteilt
@@ -47,7 +48,8 @@ Changelog 1.0.0.4:
 - Behoben: Ein mit Prozentzeichen eingegebener Rabatt, etwa "5 %", ging im Formular für eine neue Rechnung oder einen Dauerauftrag zum Verkauf verloren (kein Rabatt); er zählt jetzt, und ein Rabatt, der keine Zahl ist, wird abgelehnt.
 - Das Feld "Delete finished" auf der Seite heißt jetzt "Delete all finished": Es löscht auch beendete Daueraufträge, nicht nur Rechnungen.
 - Abgelehnte und beendete Rechnungen zeigen nicht mehr "reserved" an.
-- Der Shoptext des Depots nennt alles, was dort abgeholt wird: Gülle, Mist, Schüttgut und Paletten.]]></de>
+- Der Shoptext des Depots nennt alles, was dort abgeholt wird: Gülle, Mist, Schüttgut und Paletten.
+- Die Meldung, wenn ein offener Dauerauftrag nicht gelöscht werden kann, nennt jetzt auch Daueraufträge, nicht nur Rechnungen.]]></de>
     </description>
     <iconFilename>icon_PlayerTradingPlus.dds</iconFilename>
     <multiplayer supported="true" />
@@ -222,7 +224,7 @@ Changelog 1.0.0.4:
         <text name="uwm_error_ownInvoice"><en>You can't accept your own invoice.</en></text>
         <text name="uwm_error_ownInvoiceOnly"><en>Only the farm that sent it can withdraw it.</en></text>
         <text name="uwm_error_finished"><en>That invoice is already finished.</en></text>
-        <text name="uwm_error_notFinished"><en>Only finished invoices can be deleted.</en></text>
+        <text name="uwm_error_notFinished"><en>Only finished invoices and standing orders can be deleted.</en></text>
         <text name="uwm_error_noTargets"><en>The buyer has no production that uses electricity.</en></text>
         <text name="uwm_error_noStock"><en>The seller has none in stock</en></text>
         <text name="uwm_error_noSpace"><en>The buyer's productions are full</en></text>
