@@ -220,9 +220,30 @@ form.priceInput.text = "12,25"
 check("FORM-023 the form reads its boxes the same way", near(form:getForm().liters, 1234567) and near(form:getForm().pricePer1000, 12.25))
 form.discountInput.text = "1,5"
 check("FORM-023 the form's discount: '1,5' is 1.5 %", near(form:getForm().discountPercent, 1.5), tostring(form:getForm().discountPercent))
+-- FORM-024: the form's discount box reads like the Approve window's
+local function formDiscount(text)
+    form.discountInput.text = text
+    local f = form:getForm()
+    return f.discountPercent, UWMWizard.getFormError(f)
+end
+check("FORM-024 '5 %' and '5%' are 5 % and the form can be sent", formDiscount("5 %") == 5 and formDiscount("5%") == 5
+    and select(2, formDiscount("5 %")) == nil, tostring(formDiscount("5 %")) .. " " .. tostring(select(2, formDiscount("5 %"))))
+form.discountInput.text = "12,5 %"
+form:onInputChanged()
+check("FORM-024 FORM-019 the line shows the typed percent", form.rowDiscount.text == "12.5 %" and form.totalPill.text == "12.5 % off", form.rowDiscount.text)
+check("FORM-024 empty is 0", formDiscount("") == 0 and formDiscount("  ") == 0 and select(2, formDiscount("")) == nil)
+check("FORM-024 FORM-020 no number is refused, never read as 0", select(2, formDiscount("abc")) == "uwm_error_badDiscount"
+    and select(2, formDiscount("5,%")) == "uwm_error_badDiscount" and select(2, formDiscount("1.2.3 %")) == "uwm_error_badDiscount")
+check("FORM-024 FORM-020 100 % or more is still refused", select(2, formDiscount("100 %")) == "uwm_error_badDiscount")
 form.qtyInput.text, form.priceInput.text, form.discountInput.text = "1 500", "100", ""
 local pf = {mode = F.BILL, otherFarmId = 2, fillTypeIndex = FT.LIQUIDMANURE, liters = 5, pricePer1000 = 1, isPallet = true}
 check("FORM-020 pallets of a good without pallets", UWMWizard.getFormError(pf) == "uwm_error_formNoGood")
+
+check("FORM-024 FORM-015 a request's discount box ('Seller sets it') is not read", (function()
+    open(F.REQUEST)
+    local f = form:getForm()
+    return f.discountPercent == 0 and not f.discountInvalid
+end)())
 
 -- FORM-021: send
 open(F.BILL)
@@ -309,19 +330,14 @@ wz:askTargets(function() end)
 lastDialog().args[1](2)
 check("FORM-034 at most 32 productions", #wz.targetPlaceables == 40)
 
--- FORM-035: reserve question
+-- FORM-030: a buyer of depot goods has nothing to choose (the old reserve question is retired)
 reset()
-local usesDepot = UWMManager.getUsesDepot
-UWMManager.getUsesDepot = function() return false end
 local w2 = UWMWizard.new()
 w2.invoice.fillTypeIndex = FT.WHEAT
 local doneCalled = false
 w2:askBuyerOptions(function() doneCalled = true end)
-UWMManager.getUsesDepot = usesDepot
-d = lastDialog()
-check("FORM-035 goods outside the depot ask whether to reserve", d.kind == "option" and d.args[4][1] == "Don't reserve" and d.args[4][2] == "Reserve")
-d.args[1](2)
-check("FORM-035 Reserve sets it", doneCalled and w2.invoice.reserve == true)
+check("FORM-030 a buyer of bulk goods goes straight on, no question, nothing reserved", doneCalled and #dialogLog == 0
+    and not w2.invoice.reserve, tostring(#dialogLog))
 
 -- FORM-040: accepting
 world()

@@ -6,7 +6,8 @@ on the map there is no trading (MEMB-001).
 ## Store data
 - **DEPOT-001** depot.xml is a placeable of type `uwmDepot` named by the text `uwm_depot_name` ("Community Depot"),
   with the function text `uwm_depot_function`, brand NONE, species PLACEABLE and the shop category `sellingPoints`
-  (brush: placeable, category production, tab sellingPoints).
+  (brush: placeable, category production, tab sellingPoints). The function text names every kind of goods collected
+  there: slurry, manure, bulk goods and pallets.
 - **DEPOT-002** The depot costs 268,000, its daily upkeep is 268, its lifetime 1000, and it can be renamed.
 - **DEPOT-003** The shop image is `placeables/depot/store_depot` (a `.dds` of that name ships) and the model is
   `placeables/depot/depot.i3d`.

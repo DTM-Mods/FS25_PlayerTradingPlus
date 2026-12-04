@@ -67,11 +67,7 @@ end
 
 -- nil = not a valid percent
 function UWMApproveDialog:getDiscount()
-    local text = self.discountInput:getText()
-    if text == nil or text:match("^%s*$") then
-        return 0
-    end
-    local percent = UWMWizard.parseNumber(text, true)
+    local percent = UWMWizard.parseDiscount(self.discountInput:getText())
     if percent == nil or percent < 0 or percent >= 100 then
         return nil
     end

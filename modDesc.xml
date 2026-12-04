@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>DTM Mods, PropaineX</author>
-    <version>1.0.0.3</version>
+    <version>1.0.0.4</version>
     <title>
         <en>Player Trading+ Pro Edition</en>
     </title>
@@ -22,11 +22,11 @@ Goods put up for sale leave the seller's storage and wait in the depot until the
 
 Multiplayer: everything runs on the server.
 
-Changelog 1.0.0.3:
-- Fixed: a discount typed as "1,5" was read as 15 %; a comma before exactly three digits separates thousands, any other comma is a decimal comma.
-- Fixed: selling to a pallet buy order suggested an amount from your storages instead of your pallets.
-- Fixed: selling to a standing order showed less free stock than you have.
-- Fixed: the question before deleting everything finished now says it deletes finished standing orders too, not only invoices.]]></en>
+Changelog 1.0.0.4:
+- Fixed: a discount typed with a percent sign, such as "5 %", in the form for a new invoice or standing sell order was dropped (no discount); it now counts, and a discount that isn't a number is refused instead.
+- The "Delete finished" box on the page now reads "Delete all finished": it deletes finished standing orders too, not only invoices.
+- Declined and ended invoices no longer say "reserved".
+- The depot's shop text names everything collected there: slurry, manure, bulk goods and pallets.]]></en>
         <de><![CDATA[Kategorie: Produktion > Verkaufsstellen (Community Depot)
 Preis: 268.000 €
 Monatliche Unterhaltskosten: 268 €, zu gleichen Teilen auf Besitzer und Mitgliedshöfe des Depots verteilt
@@ -43,11 +43,11 @@ Zum Verkauf gestellte Waren verlassen das Lager des Verkäufers und warten im De
 
 Multiplayer: alles läuft auf dem Server.
 
-Changelog 1.0.0.3:
-- Behoben: Ein als "1,5" eingegebener Rabatt wurde als 15 % gelesen; ein Komma vor genau drei Ziffern trennt Tausender, jedes andere Komma ist ein Dezimalkomma.
-- Behoben: Beim Verkauf an einen Dauerauftrag für Palettenware wurde eine Menge aus deinen Lagern statt aus deinen Paletten vorgeschlagen.
-- Behoben: Beim Verkauf an einen Dauerauftrag wurde weniger freier Vorrat angezeigt, als du hast.
-- Behoben: Die Frage vor dem Löschen aller beendeten Einträge sagt jetzt, dass auch beendete Daueraufträge gelöscht werden, nicht nur Rechnungen.]]></de>
+Changelog 1.0.0.4:
+- Behoben: Ein mit Prozentzeichen eingegebener Rabatt, etwa "5 %", ging im Formular für eine neue Rechnung oder einen Dauerauftrag zum Verkauf verloren (kein Rabatt); er zählt jetzt, und ein Rabatt, der keine Zahl ist, wird abgelehnt.
+- Das Feld "Delete finished" auf der Seite heißt jetzt "Delete all finished": Es löscht auch beendete Daueraufträge, nicht nur Rechnungen.
+- Abgelehnte und beendete Rechnungen zeigen nicht mehr "reserved" an.
+- Der Shoptext des Depots nennt alles, was dort abgeholt wird: Gülle, Mist, Schüttgut und Paletten.]]></de>
     </description>
     <iconFilename>icon_PlayerTradingPlus.dds</iconFilename>
     <multiplayer supported="true" />
@@ -88,10 +88,6 @@ Changelog 1.0.0.3:
         <text name="uwm_menuTitle"><en>Player Trading+</en></text>
         <text name="uwm_managerYes"><en>You are the farm manager: you can trade</en></text>
         <text name="uwm_managerNo"><en>Only the farm manager can trade</en></text>
-        <text name="uwm_column_farm"><en>Farm</en></text>
-        <text name="uwm_column_amount"><en>Amount</en></text>
-        <text name="uwm_column_price"><en>Price</en></text>
-        <text name="uwm_column_status"><en>Status</en></text>
         <text name="uwm_button_new"><en>New</en></text>
         <text name="uwm_button_accept"><en>Accept</en></text>
         <text name="uwm_button_decline"><en>Decline</en></text>
@@ -133,7 +129,7 @@ Changelog 1.0.0.3:
 
         <!-- the depot building -->
         <text name="uwm_depot_name"><en>Community Depot</en></text>
-        <text name="uwm_depot_function"><en>Pickup point for slurry and manure bought by invoice. Needed for all Player Trading+ invoices.</en></text>
+        <text name="uwm_depot_function"><en>Pickup point for the slurry, manure, bulk goods and pallets farms buy from each other. Needed for all Player Trading+ trading.</en></text>
         <text name="uwm_action_openDepot"><en>Open the Player Trading+ page</en></text>
         <text name="uwm_warning_oneDepot"><en>Only one depot is allowed on this map.</en></text>
 
@@ -176,9 +172,6 @@ Changelog 1.0.0.3:
         <text name="uwm_wizard_marketHint"><en>The game's price: %s per 1,000 liters</en></text>
         <text name="uwm_wizard_marketHintKWh"><en>The game's price: %s per 1,000 kWh</en></text>
         <text name="uwm_wizard_repeat"><en>Once, or as a standing contract?</en></text>
-        <text name="uwm_wizard_reserve"><en>Reserve the liters you pay for? The seller then can't use them before you collect them.</en></text>
-        <text name="uwm_wizard_reserveNo"><en>Don't reserve</en></text>
-        <text name="uwm_wizard_reserveYes"><en>Reserve</en></text>
         <text name="uwm_wizard_targets"><en>Which productions get the electricity? Pick one or more; they are filled in the order picked.</en></text>
         <text name="uwm_wizard_targetsDone"><en>Done (%d picked)</en></text>
         <text name="uwm_summary_buyFrom"><en>Buy %s from %s</en></text>
@@ -319,29 +312,12 @@ Changelog 1.0.0.3:
         <text name="uwm_tab_market"><en>Market</en></text>
         <text name="uwm_tab_myOrders"><en>My orders</en></text>
         <text name="uwm_tab_myDeals"><en>My deals</en></text>
-        <text name="uwm_column_number"><en>Invoice #</en></text>
-        <text name="uwm_column_order"><en>Order #</en></text>
-        <text name="uwm_column_day"><en>Day</en></text>
-        <text name="uwm_column_type"><en>Type</en></text>
-        <text name="uwm_column_product"><en>Product</en></text>
-        <text name="uwm_column_left"><en>Left</en></text>
-        <text name="uwm_column_of"><en>Of</en></text>
-        <text name="uwm_column_held"><en>Held</en></text>
-        <text name="uwm_column_deals"><en>Deals</en></text>
-        <text name="uwm_column_volume"><en>Volume</en></text>
-        <text name="uwm_column_toCollect"><en>To collect</en></text>
-        <text name="uwm_column_you"><en>You</en></text>
         <text name="uwm_dealsTitle"><en>Your open deals on standing orders</en></text>
         <text name="uwm_cell_day"><en>Day %d</en></text>
-        <text name="uwm_cell_descBuy"><en>%s, %s (you buy)</en></text>
-        <text name="uwm_cell_descSell"><en>%s, %s (you sell)</en></text>
-        <text name="uwm_cell_theyCollect"><en>%s (buyer)</en></text>
         <text name="uwm_type_forSale"><en>For sale</en></text>
         <text name="uwm_type_wanted"><en>Wanted</en></text>
         <text name="uwm_held_stock"><en>Stock</en></text>
         <text name="uwm_held_money"><en>Money</en></text>
-        <text name="uwm_role_bought"><en>Bought</en></text>
-        <text name="uwm_role_sold"><en>Sold</en></text>
         <text name="uwm_state_waitingForYou"><en>Waiting for you</en></text>
         <text name="uwm_state_active"><en>Active</en></text>
         <text name="uwm_listing_open"><en>Open</en></text>
@@ -439,7 +415,7 @@ Changelog 1.0.0.3:
         <text name="uwm_card_left"><en>%s of %s left</en></text>
         <text name="uwm_card_deals"><en>%d deals</en></text>
         <text name="uwm_section_market"><en>On the market</en></text>
-        <text name="uwm_button_clearFinished"><en>Delete finished invoices</en></text>
+        <text name="uwm_button_clearFinished"><en>Delete all finished</en></text>
         <text name="uwm_button_clearFinishedKey"><en>Delete finished</en></text>
         <text name="uwm_form_issuerLabel"><en>Issuer</en></text>
         <text name="uwm_form_palletSizeLabel"><en>Pallet size</en></text>
@@ -518,7 +494,6 @@ Changelog 1.0.0.3:
         <text name="uwm_notify_newBillDiscount"><en>%s sent you a bill for %s, %s.</en></text>
         <text name="uwm_notify_newOrderDiscount"><en>%s sent you an order for %s, %s.</en></text>
         <text name="uwm_notify_acceptedDiscount"><en>%s accepted your invoice for %s, %s.</en></text>
-        <text name="uwm_cell_discount"><en>, -%s %%</en></text>
         <text name="uwm_details_discountSeller"><en>Discount: %s %% (-%s)</en></text>
         <text name="uwm_details_discountBuyer"><en>Discount: %s %% (you save %s)</en></text>
         <text name="uwm_details_buyerPays"><en>Buyer pays: %s</en></text>

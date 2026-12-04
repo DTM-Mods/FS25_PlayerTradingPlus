@@ -1,7 +1,7 @@
 -- Player Trading+: writing a new invoice and accepting one, step by step with the game's own
 -- dialogs (choose from a list, type a number, yes/no).
 -- New invoice: sell or buy -> other farm -> good -> amount -> price -> one-off / daily / weekly
---   -> buyer's choices (reserve, or the productions that get the electricity) -> confirm.
+--   -> buyer's choices (the productions that get the electricity) -> confirm.
 -- New standing order: offer (sell) or wanted (buy) -> good -> total amount -> price -> (wanted electricity: the
 --   productions that get it) -> confirm. Trading on one: amount -> (buying electricity: productions) -> confirm.
 -- The UWM CO-OP form (UWMOrderDialog) fills one invoice / standing order in one screen and joins these steps at
@@ -67,9 +67,11 @@ end
 
 ----------------------------------------------------------------------------------------------------------------
 -- The UWM CO-OP form (gui/UWMOrderDialog): one item per invoice. The form gives the choices in one go, the rest
--- (buyer's reserve / electricity productions, confirm, request to the server) runs through the steps below.
--- form = {mode, otherFarmId, fillTypeIndex, amountAll, liters, pricePer1000, discountPercent, repeatDays}
--- (discount: bills and standing sell orders; a request gets its discount from the seller when approved)
+-- (buyer's electricity productions, confirm, request to the server) runs through the steps below.
+-- form = {mode, otherFarmId, fillTypeIndex, amountAll, liters, pricePer1000, discountPercent, discountInvalid,
+--         repeatDays}
+-- (discount: bills and standing sell orders; a request gets its discount from the seller when approved;
+--  discountInvalid: what was typed into the discount box is no number)
 ----------------------------------------------------------------------------------------------------------------
 
 UWMWizard.FORM = {
@@ -107,7 +109,7 @@ function UWMWizard.getFormError(form)
         return "uwm_error_badPrice"
     end
     local discount = form.discountPercent or 0
-    if not (discount >= 0 and discount < 100) then
+    if form.discountInvalid or not (discount >= 0 and discount < 100) then
         return "uwm_error_badDiscount"
     end
     return nil
@@ -269,6 +271,14 @@ end
 
 local parseNumber = UWMWizard.parseNumber
 
+-- a typed discount (the form and the Approve window): empty is 0, a % sign is allowed ("5 %" = 5); nil = no number
+function UWMWizard.parseDiscount(text)
+    if text == nil or text:match("^%s*$") then
+        return 0
+    end
+    return parseNumber(text, true)
+end
+
 function UWMWizard:askLiters()
     -- an offer can't be bigger than the free stock: suggest that
     local default = ""
@@ -345,24 +355,14 @@ function UWMWizard:askRepeat()
     end, getText("uwm_wizard_title"), getText("uwm_wizard_repeat"), options)
 end
 
--- the receiving productions (electricity). Manure / slurry needs no choice anymore: the seller's goods wait in the
--- depot for the buyer (user's rule 2026-10-28), so there is nothing left to reserve.
+-- the receiving productions (electricity). Every other good the mod trades uses the depot: the seller's goods wait
+-- there for the buyer (user's rule 2026-10-28), so there is nothing to choose or reserve.
 function UWMWizard:askBuyerOptions(onDone)
     if self.invoice.fillTypeIndex == FillType.ELECTRICCHARGE then
         self:askTargets(onDone)
         return
     end
-    if UWMManager.getUsesDepot(self.invoice.fillTypeIndex) then
-        onDone()
-        return
-    end
-    local options = {getText("uwm_wizard_reserveNo"), getText("uwm_wizard_reserveYes")}
-    OptionDialog.show(function(index)
-        if index == 1 or index == 2 then
-            self.invoice.reserve = index == 2
-            onDone()
-        end
-    end, getText("uwm_wizard_title"), getText("uwm_wizard_reserve"), options)
+    onDone()
 end
 
 -- pick one or more of the farm's productions that use electricity, filled in the order picked

@@ -32,17 +32,18 @@ footer the buttons for the selected card. Every player sees the page; only the f
 - **PAGE-020** Invoice numbers read "UWM-001", standing order numbers "SO-001", days "Day <n>".
 - **PAGE-021** The price reads "<money> / 1,000 l", for electricity "<money> / 1,000 kWh"; the repeat reads
   "One-off", "Every day" or "Every week".
-- **PAGE-022** The description reads "<good>, <amount> (you buy)" or "(you sell)", the amount "All in stock" for "all in
-  stock" invoices, plus ", -<percent> %" with a discount.
+- ~~**PAGE-022**~~ Retired in 1.0.0.4: the description text belonged to the table rows of the page's older layout,
+  which the script no longer builds (the cards, PAGE-026, show the good, amount and discount).
 - **PAGE-023** The amount is the price of the set amount; for "all in stock" what was paid so far, or "-" before
   anything was paid.
 - **PAGE-024** The status reads "Waiting" (or "Waiting for you" for the farm that answers); running: "<amount>
   delivered" for electricity, "<amount> to collect" while more than 0.5 liters are owed, else "Active"; finished:
-  "Done", "Declined" or "Ended" with the collected amount when there is one; followed by "reserved" (unless done),
+  "Done", "Declined" or "Ended" with the collected amount when there is one; followed by "reserved" (PAGE-058),
   "<money> refunded" and the problem text of a running invoice, joined by ", ".
-- **PAGE-025** The status color of an invoice's table row (the page's older layout: the script still builds the rows,
-  the page draws cards, PAGE-029): orange when waiting for this farm (none when it sent it); running: orange with a
-  problem or liters to collect, else green; finished: gray.
+- **PAGE-058** "reserved" follows the status only while a reserved invoice is waiting or running; a declined, ended or
+  done invoice holds nothing for the buyer, so its status doesn't say "reserved".
+- ~~**PAGE-025**~~ Retired in 1.0.0.4: the status color of an invoice's table row (the page's older layout) is gone
+  with the rows; the cards have their own status colors (PAGE-027).
 - **PAGE-026** An invoice card has the good's icon, the title "<good>  -  <amount>" ("... on pallets" for pallet
   goods), a line with the number, "from <farm>" / "to <farm>", the day, the repeat, "<percent> % off" with a discount
   and the pickup point for depot goods, the status and the amount.
@@ -60,16 +61,12 @@ footer the buttons for the selected card. Every player sees the page; only the f
   seller and its standing orders: for sale, or sold and not collected yet); with their texts.
 
 ## Standing order texts
-The rows of PAGE-040 to PAGE-042 are the table layout the page had before its cards: the script still builds them, the
-page draws cards (PAGE-029).
+The rows of PAGE-040 to PAGE-042 were the table layout the page had before its cards; the page draws cards (PAGE-029)
+and since 1.0.0.4 the script no longer builds the rows.
 
-- **PAGE-040** A market row reads farm, "For sale" / "Wanted", good, left, of, price and what is held ("Stock" /
-  "Money"); green for sell orders, orange for buy orders.
-- **PAGE-041** A MY ORDERS row reads number, kind, good, left ("-" when finished), of, deals, price and "Open",
-  "Complete" or "Withdrawn"; green when open, gray when complete, orange when withdrawn.
-- **PAGE-042** A MY DEALS row reads number, day, other farm, good, liters, amount, "Bought" / "Sold" and the status; an
-  open deal row reads other farm, good, liters, amount and the liters to collect ("(buyer)" added for the seller, "-"
-  for electricity).
+- ~~**PAGE-040**~~ Retired in 1.0.0.4: the market table row (the cards show a standing order, PAGE-043).
+- ~~**PAGE-041**~~ Retired in 1.0.0.4: the MY ORDERS table row (PAGE-043 and PAGE-044 instead).
+- ~~**PAGE-042**~~ Retired in 1.0.0.4: the MY DEALS and open deal table rows (invoice cards, PAGE-026, instead).
 - **PAGE-043** A standing order card shows the good's icon, the title "<good>  -  <left> of <total> left" (0 left when
   finished), a line with the number and, for the farm's own order, the kind and "<n> deals", for another farm's order
   the farm and what is held, then the discount and pickup point; the price as the amount.
@@ -85,7 +82,7 @@ page draws cards (PAGE-029).
   OUTGOING when the farm has finished invoices or orders.
 - **PAGE-052** The "Delete finished" box shows the number of finished invoices and orders on INCOMING and OUTGOING for
   the farm manager, dimmed when there are none.
-- **PAGE-053** "New" opens the PT+ CO-OP window; the main action opens the trade on a standing order (FORM-060) or the
+- **PAGE-053** "New" opens the PT+ CO-OP window; the main action opens the trade on a standing order (FORM-063) or the
   accept steps for an invoice (FORM-040).
 - **PAGE-054** Decline, Withdraw and End ask first (`uwm_confirm_decline`, `uwm_confirm_withdraw`, `uwm_confirm_end`,
   for electricity `uwm_confirm_endContract`) and then send the request; withdrawing a standing order asks with the
@@ -95,6 +92,8 @@ page draws cards (PAGE-029).
 - **PAGE-056** Every callback named in the page's and dialogs' GUI XML exists in their scripts.
 - **PAGE-057** That question names both kinds it clears: "Delete all <n> finished invoices and standing orders from your
   history?", where n counts the farm's finished invoices and its own finished standing orders (PAGE-052).
+- **PAGE-059** The "Delete finished" box reads "Delete all finished", not only invoices: it clears finished invoices and
+  standing orders alike (PAGE-057).
 
 ## Details
 - **PAGE-060** An invoice's Details list: number and good, seller, buyer, the standing order it came from; ordered,

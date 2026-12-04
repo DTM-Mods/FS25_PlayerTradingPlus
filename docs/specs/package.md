@@ -18,6 +18,7 @@ goods, the money types, the game hooks and the dialogs it registers.
   depot's `price` and `dailyUpkeep` in depot.xml, "can't rejoin for 6 months" is `REJOIN_WAIT_MONTHS`, and "two months
   in a row" is the suspension after the second month that ends in debt (MEMB-031).
 - **MOD-007** The pallet sizes the README names (1,000 or 5,000 l) are the mod's pallet sizes (PAL-020).
+- **MOD-008** README.md ("Version <version>.") and modhub/README.md (its Version row) name the version in modDesc.xml.
 
 ## Loading a savegame
 - **MOD-010** On load the traded goods are, in this order: ELECTRICCHARGE ("Electricity"), LIQUIDMANURE ("Slurry"),

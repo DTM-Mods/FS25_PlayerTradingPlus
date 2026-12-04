@@ -324,6 +324,12 @@ function UWMOrderDialog:resetPrice()
 end
 
 function UWMOrderDialog:getForm()
+    -- the discount box reads like the Approve window's: "5 %" is 5; what is no number is refused, never taken as 0
+    local discount, discountInvalid = 0, false
+    if UWMWizard.getFormHasDiscount(self.mode) then
+        discount = UWMWizard.parseDiscount(self.discountInput:getText())
+        discountInvalid = discount == nil
+    end
     return {
         mode = self.mode,
         otherFarmId = self:getOtherFarmId(),
@@ -331,7 +337,8 @@ function UWMOrderDialog:getForm()
         amountAll = self.amountAll and not self.isListing,
         liters = parseNumber(self.qtyInput:getText()),
         pricePer1000 = parseNumber(self.priceInput:getText()),
-        discountPercent = UWMWizard.getFormHasDiscount(self.mode) and (parseNumber(self.discountInput:getText()) or 0) or 0,
+        discountPercent = discount or 0,
+        discountInvalid = discountInvalid,
         isPallet = self:getIsPallet(),
         palletSize = UWMPallets.SIZES[self.palletSizeIndex],
         repeatDays = self.isListing and UWMInvoice.REPEAT_ONCE or UWMOrderDialog.REPEATS[self.repeatIndex].days

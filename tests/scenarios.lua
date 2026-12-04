@@ -647,17 +647,9 @@ check("PAGE-011 MARKET shows other farms' open orders only", #L1.market == 1 and
 check("PAGE-011 MY ORDERS = own standing orders", #L1.myOrders == 1 and L1.myOrders[1] == offer and L2.myOrders[1] == wanted)
 check("PAGE-010 deals go to MY DEALS (both farms), not to incoming/outgoing", L1.myDeals[1] == deal and L2.myDeals[1] == deal
     and #L2.openDeals == 1)
-local row, colorIndex, color = UWMFrame.getInvoiceRow(pendingOrder, 1)
-check("PAGE-020 PAGE-022 PAGE-023 PAGE-024 PAGE-025 invoice row: number, farm, description, status, amount", row[1] == "UWM-001" and row[3] == "Farm2"
-    and row[4] == "Slurry, 10000 (you sell)" and row[6] == "Waiting for you" and row[7] == "330" and colorIndex == 6
-    and color == UWMFrame.COLOR_WARN, table.concat(row, " | "))
-row = UWMFrame.getMarketRow(offer)
-check("PAGE-040 market row: farm, for sale, left / of, price, held stock", row[1] == "Farm1" and row[2] == "For sale" and row[4] == "350000"
-    and row[5] == "400000" and row[6] == "10 / 1,000 l" and row[7] == "Stock", table.concat(row, " | "))
-row = UWMFrame.getOrderRow(wanted)
-check("PAGE-041 my order row: SO number, wanted, status open", row[1] == "SO-002" and row[2] == "Wanted" and row[8] == "Open", table.concat(row, " | "))
-row = UWMFrame.getOpenDealRow(deal, 1)
-check("PAGE-042 open deal row for the seller: the buyer collects", row[1] == "Farm2" and row[5] == "50000 (buyer)", table.concat(row, " | "))
+check("PAGE-020 PAGE-023 PAGE-024 invoice texts: number, status, amount", UWMFrame.getInvoiceNumber(pendingOrder) == "UWM-001"
+    and UWMFrame.getStatusText(pendingOrder, 1) == "Waiting for you" and UWMFrame.getAmountText(pendingOrder) == "330",
+    UWMFrame.getStatusText(pendingOrder, 1))
 local card = UWMFrame.getListingCard(offer, 2)
 check("PAGE-043 PAGE-044 market card: for sale pill, farm in the line, price as amount", card.status == "For sale" and card.statusColor == "greenLight"
     and card.sub:find("Farm1", 1, true) ~= nil and card.amount == "10 / 1,000 l" and card.title:find("350000 of 400000 left", 1, true) ~= nil, card.title .. " | " .. card.sub)

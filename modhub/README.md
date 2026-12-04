@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | Player Trading+ Pro Edition |
 | Title German | Player Trading+ Pro Edition |
 | Title French | Player Trading+ Pro Edition |
-| Version | `0` `12` `1` `1` |
+| Version | `1` `0` `0` `4` |
 | Author | DTM Mods, PropaineX |
 | Manufacturer | Lizard |
 | Category 1 | Gameplay |

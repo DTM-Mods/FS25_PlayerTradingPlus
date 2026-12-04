@@ -124,12 +124,23 @@ def run(mod, verbose=False):
     pallets = (mod / "scripts/UWMPallets.lua").read_text(encoding="utf-8")
     check("MOD-007 README pallet sizes 1,000 or 5,000 l = UWMPallets.SIZES", "(1,000 or" in readme and "5,000 l)" in readme
           and "UWMPallets.SIZES = {1000, 5000}" in pallets)
+    # MOD-008: the version the READMEs name
+    version = desc.findtext("version")
+    m = re.search(r"\bVersion (\d+(?:\.\d+)+)\.", readme)
+    check("MOD-008 README.md names the modDesc version", m is not None and m.group(1) == version, m and m.group(1))
+    hub = (mod / "modhub" / "README.md").read_text(encoding="utf-8")
+    m = re.search(r"^\| Version \| (.*?) \|$", hub, re.M)
+    hub_version = ".".join(re.findall(r"`(\d+)`", m.group(1))) if m else None
+    check("MOD-008 modhub/README.md's Version row = the modDesc version", hub_version == version, hub_version)
 
     # DEPOT-001 .. DEPOT-003
     check("DEPOT-001 placeable type uwmDepot", depot.get("type") == "uwmDepot")
     check("DEPOT-001 name and function texts", store.findtext("name") == "$l10n_uwm_depot_name"
           and texts["uwm_depot_name"] == "Community Depot"
           and store.find("functions").findtext("function") == "$l10n_uwm_depot_function" and texts.get("uwm_depot_function"))
+    function_text = (texts.get("uwm_depot_function") or "").lower()
+    check("DEPOT-001 the function text names slurry, manure, bulk goods and pallets",
+          all(word in function_text for word in ("slurry", "manure", "bulk goods", "pallets")), function_text)
     check("DEPOT-001 brand NONE, species PLACEABLE, category sellingPoints", store.findtext("brand") == "NONE"
           and store.findtext("species") == "PLACEABLE" and store.findtext("category") == "sellingPoints")
     brush = store.find("brush")
@@ -219,6 +230,12 @@ def run(mod, verbose=False):
             if not re.search(r"function " + cls + r"[:.]" + cb + r"\(", lua_text):
                 missing_cb.append(f"{xml_name}: {cb}")
     check("PAGE-056 every callback in the GUI XML exists in its script", not missing_cb, missing_cb)
+
+    # PAGE-059: the Delete finished box's text doesn't name only invoices
+    frame_xml = ET.parse(mod / "gui" / "UWMFrame.xml").getroot()
+    clear_texts = [e.get("text") for e in frame_xml.iter("Text") if e.get("profile") == "uwm_clearText"]
+    check("PAGE-059 the Delete finished box reads 'Delete all finished'", clear_texts == ["$l10n_uwm_button_clearFinished"]
+          and texts.get("uwm_button_clearFinished") == "Delete all finished", (clear_texts, texts.get("uwm_button_clearFinished")))
 
     # FORM-001: the four cards of the PT+ CO-OP window, their labels and what they open
     coop = ET.parse(mod / "gui" / "UWMCoopDialog.xml").getroot()

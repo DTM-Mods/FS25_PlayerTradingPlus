@@ -164,7 +164,9 @@ and loading stops when the paid liters are collected or the seller's stock runs 
   (confirmed by the user).
 - **Reserve:** a tick box the buyer can choose. When ticked, the paid liters are held for the buyer: the seller
   can't load out, sell or otherwise take their stock below the reserved amount until the buyer has collected or
-  the invoice ends. Not ticked = the seller's stock stays free to use.
+  the invoice ends. Not ticked = the seller's stock stays free to use. (Superseded on 2026-10-28: goods put up
+  for sale wait in the depot for the buyer, so there is nothing left to reserve; the unused question was removed
+  in 1.0.0.4.)
 - **Shortfall:** if the buyer collects less than was paid for (stock ran out, invoice canceled), the money for
   the missing liters is refunded to the buyer automatically.
 - **No time limit to collect:** a paid invoice stays open until it is collected or canceled (confirmed).
@@ -181,8 +183,8 @@ one's free capacity. Leftover that fits nowhere stays with the seller and is not
 ## Where players manage it
 
 - **ESC menu page "Player Trading+"**: tabs INCOMING / OUTGOING / STANDING ORDERS (sub-tabs MARKET / MY ORDERS /
-  MY DEALS), summary cards, invoice cards, New, Details, Accept / Decline, Withdraw / End / Delete, "Delete finished
-  invoices" in the footer.
+  MY DEALS), summary cards, invoice cards, New, Details, Accept / Decline, Withdraw / End / Delete, "Delete all
+  finished" (invoices and standing orders) in the footer.
 - **The depot** (placeable): the office door opens the same page; slurry, manure, silo-pipe and pallet pickups.
 
 ## Multiplayer / saving

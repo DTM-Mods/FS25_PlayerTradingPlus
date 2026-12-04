@@ -2,6 +2,19 @@
   <img src="https://raw.githubusercontent.com/DTM-Mods/.github/main/assets/patch-notes.jpg" alt="Patch notes" width="100%">
 </p>
 
+# 1.0.0.4
+
+- Fixed: a discount typed with a percent sign, such as "5 %" or "5%", in the form for a new invoice or standing sell
+  order was dropped, and the invoice or order went out without a discount. It now counts, as it already did in the
+  Approve window, and a discount that isn't a number is refused with a message instead of being taken as 0.
+- The "Delete finished" box at the bottom of the page now reads "Delete all finished": it deletes finished standing
+  orders too, not only invoices.
+- Declined and ended invoices no longer say "reserved"; they hold nothing for the buyer.
+- The depot's shop text names everything collected there: slurry, manure, bulk goods and pallets (it named only slurry
+  and manure).
+- Behind the scenes: the unused "reserve the liters?" question and the table rows of the page's older layout were
+  removed.
+
 # 1.0.0.3
 
 - Fixed: a discount (or any number) typed with a decimal comma, such as "1,5", was read as 15 % instead of 1.5 %. A

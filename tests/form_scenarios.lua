@@ -138,7 +138,6 @@ local sellerText = UWMFrame.getDetailsText(inv, 1)
 local buyerText = UWMFrame.getDetailsText(inv, 2)
 check("PAGE-061 discount: seller's details show percent and money", sellerText:find("10 %", 1, true) ~= nil and sellerText:find("33", 1, true) ~= nil, sellerText)
 check("PAGE-061 discount: buyer's details say what they saved", buyerText:find("save", 1, true) ~= nil and buyerText:find("297", 1, true) ~= nil, buyerText)
-check("PAGE-022 discount: list description shows it", UWMFrame.getDescriptionText(inv, 2):find("10 %", 1, true) ~= nil)
 check("MSG-020 discount: receipt line shows it", UWMManager.getReceiptLine(inv):find("10 %", 1, true) ~= nil, UWMManager.getReceiptLine(inv))
 local copy = UWMInvoice.new()
 local xml = XMLFile.create and XMLFile.create("t", "", "root") or nil

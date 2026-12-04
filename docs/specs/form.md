@@ -35,8 +35,9 @@ invoice, approve a request (the Approve window) and trade on a standing order.
   price, discount, repeat and money; "Due per delivery" for contracts, with the subtotal and discount when there is one.
 - **FORM-020** The form is refused with a message for: no farm on an invoice (`uwm_error_formNoFarm`), goods that can't
   be traded or pallets of a good without pallets (`uwm_error_formNoGood`), no amount above 0 unless "all in stock" on an
-  invoice (`uwm_error_badAmount`), no price of 0 or more (`uwm_error_badPrice`), a discount outside 0 to under 100
-  (`uwm_error_badDiscount`). Numbers may have spaces, commas and apostrophes (read as FORM-023 says).
+  invoice (`uwm_error_badAmount`), no price of 0 or more (`uwm_error_badPrice`), a discount outside 0 to under 100 or
+  no number (`uwm_error_badDiscount`, FORM-024). Numbers may have spaces, commas and apostrophes (read as FORM-023
+  says).
 - **FORM-021** Send closes the form and starts the confirm steps; a refused form stays open and sends nothing.
 - **FORM-022** A farm row shows the farm's name with the farm icon. A goods row shows the good's name, its icon and the
   game's price per 1,000; the Bulk and Pallet rows show "Bulk" / "Pallet", the good picked (or "Choose...") and an
@@ -46,6 +47,9 @@ invoice, approve a request (the Approve window) and trade on a standing order.
   ("2,500" is 2500, "1,234,567" is 1234567, "1,234.5" is 1234.5); a comma followed by any other number of digits is a
   decimal comma ("1,5" is 1.5, "12,25" is 12.25); anything else that isn't a number (a second decimal point or comma,
   a comma with no digit after it, letters) is no number.
+- **FORM-024** The form's discount box is read like the Approve window's (FORM-052): empty is 0, and besides what
+  FORM-023 allows it may have a percent sign ("5 %" and "5%" are 5). A discount that is no number is refused with
+  `uwm_error_badDiscount` (FORM-020); it is never read as 0.
 
 ## Confirm steps
 - **FORM-030** A bill goes straight to the confirm box; a request first asks for the buyer's electricity productions;
@@ -61,8 +65,9 @@ invoice, approve a request (the Approve window) and trade on a standing order.
 - **FORM-034** The productions list shows "Done (<n> picked)" and every electricity user of the farm marked with its
   place in the order picked ("[1] ", "[  ] " when not picked); picking toggles it (at most 32); Done with none picked
   says `uwm_error_noTargets`, and a farm without such productions is told so at once.
-- **FORM-035** A buyer of goods that use neither electricity nor the depot is asked whether to reserve them (every good
-  the mod trades today is electricity or uses the depot, so the question doesn't come up in the game).
+- ~~**FORM-035**~~ Retired in 1.0.0.4: the question whether to reserve goods that use neither electricity nor the
+  depot is gone (every good the mod trades is electricity or uses the depot, so it never came up). The buyer of depot
+  goods goes straight on to the confirm box; the buyer of electricity picks the productions (FORM-034).
 
 ## Accepting
 - **FORM-040** Accept on an invoice the farm buys asks for its productions (electricity) and shows the confirm box with
@@ -76,7 +81,7 @@ invoice, approve a request (the Approve window) and trade on a standing order.
   total, and the note that the buyer sees "<percent> % off"; "all in stock" shows no total; an invalid discount shows
   `uwm_error_badDiscount`.
 - **FORM-052** The discount may be empty (0), and may have spaces, commas, apostrophes (FORM-023: "1,5" is 1.5 %) and a
-  percent sign; it must be from 0 to under 100.
+  percent sign; it must be from 0 to under 100. The form's discount box reads it the same way (FORM-024).
 - **FORM-053** Approve with a valid discount closes the window and accepts with that discount; an invalid one shows a
   message. Decline closes the window and declines; Back only closes.
 

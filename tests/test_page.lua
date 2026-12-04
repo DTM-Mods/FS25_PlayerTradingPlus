@@ -142,7 +142,7 @@ check("PAGE-015 MARKET: open deals of farm 3 shown, the market lists farm 1's an
     and frame.dealsEmpty.visible == false and frame.marketList.visible and frame.dealsList.visible and not frame.boardList.visible)
 g_currentMission.getFarmId = function() return 1 end
 
--- PAGE-020 .. PAGE-025
+-- PAGE-020 .. PAGE-024, PAGE-058
 check("PAGE-020 numbers and days", UWMFrame.getInvoiceNumber({id = 7}) == "UWM-007" and UWMFrame.getListingNumber({id = 12}) == "SO-012"
     and UWMFrame.getDayText(5) == "Day 5")
 check("PAGE-021 prices and repeats", UWMFrame.getPriceText(FT.MANURE, 12) == "12 / 1,000 l" and UWMFrame.getPriceText(FT.ELECTRICCHARGE, 3) == "3 / 1,000 kWh"
@@ -150,8 +150,6 @@ check("PAGE-021 prices and repeats", UWMFrame.getPriceText(FT.MANURE, 12) == "12
     and UWMFrame.getRepeatText({repeatDays = 7}) == "Every week")
 local x = inv({all = true, discount = 12.5, ft = FT.MANURE})
 x.creatorFarmId = 1
-check("PAGE-022 'all in stock' and the discount", UWMFrame.getDescriptionText(x, 1) == "Manure, All in stock (you sell), -12.5 %"
-    and UWMFrame.getDescriptionText(x, 2) == "Manure, All in stock (you buy), -12.5 %", UWMFrame.getDescriptionText(x, 1))
 check("PAGE-023 'all in stock' before paying: '-'", UWMFrame.getAmountText(x) == "-")
 x.totalMoney = 44
 check("PAGE-023 ... then what was paid", UWMFrame.getAmountText(x) == "44")
@@ -159,26 +157,26 @@ local function status(t, farmId)
     local s = inv(t.inv or {})
     s.creatorFarmId = t.creator or 1
     for k, v in pairs(t.fields or {}) do s[k] = v end
-    return UWMFrame.getStatusText(s, farmId or 1), UWMFrame.getStatusColor(s, farmId or 1), s
+    return UWMFrame.getStatusText(s, farmId or 1), s
 end
-local st, col = status({})
-check("PAGE-024 PAGE-025 waiting, sent by this farm: 'Waiting', no color", st == "Waiting" and col == nil, st)
-st, col = status({creator = 2})
-check("PAGE-024 PAGE-025 waiting for this farm: 'Waiting for you', orange", st == "Waiting for you" and col == UWMFrame.COLOR_WARN, st)
-st, col = status({inv = {ft = FT.ELECTRICCHARGE}, fields = {state = S.ACTIVE, totalLiters = 300}})
-check("PAGE-024 PAGE-025 running electricity: '<amount> delivered', green", st == "300 delivered" and col == UWMFrame.COLOR_GOOD, st)
-st, col = status({fields = {state = S.ACTIVE, owedLiters = 40}})
-check("PAGE-024 PAGE-025 running with liters owed: '<amount> to collect', orange", st == "40 to collect" and col == UWMFrame.COLOR_WARN, st)
-st, col = status({fields = {state = S.ACTIVE, owedLiters = 0.5, reserve = true, statusKey = "uwm_error_noMoney", totalRefund = 3}})
-check("PAGE-024 running, 0.5 l owed: 'Active', reserved, refund, problem", st == "Active, reserved, 3 refunded, The buyer doesn't have enough money", st)
-st, col = status({fields = {state = S.ACTIVE, statusKey = "uwm_error_noMoney"}})
-check("PAGE-025 a running invoice with a problem is orange", col == UWMFrame.COLOR_WARN)
-st, col = status({fields = {state = S.DONE, totalLiters = 70, reserve = true, statusKey = "uwm_error_noMoney"}})
-check("PAGE-024 PAGE-025 done: amount, no 'reserved', no problem text; gray", st == "Done, 70" and col == UWMFrame.COLOR_DIM, st)
-st = status({fields = {state = S.CANCELLED, reserve = true}})
-check("PAGE-024 ended (and reserved still says so)", st == "Ended, reserved", st)
-st = status({fields = {state = S.DECLINED}})
-check("PAGE-024 declined", st == "Declined", st)
+local st = status({})
+check("PAGE-024 waiting, sent by this farm: 'Waiting'", st == "Waiting", st)
+st = status({creator = 2})
+check("PAGE-024 waiting for this farm: 'Waiting for you'", st == "Waiting for you", st)
+st = status({inv = {ft = FT.ELECTRICCHARGE}, fields = {state = S.ACTIVE, totalLiters = 300}})
+check("PAGE-024 running electricity: '<amount> delivered'", st == "300 delivered", st)
+st = status({fields = {state = S.ACTIVE, owedLiters = 40}})
+check("PAGE-024 running with liters owed: '<amount> to collect'", st == "40 to collect", st)
+st = status({fields = {state = S.ACTIVE, owedLiters = 0.5, reserve = true, statusKey = "uwm_error_noMoney", totalRefund = 3}})
+check("PAGE-024 PAGE-058 running, 0.5 l owed: 'Active', reserved, refund, problem", st == "Active, reserved, 3 refunded, The buyer doesn't have enough money", st)
+st = status({fields = {reserve = true}})
+check("PAGE-058 waiting and reserved says so", st == "Waiting, reserved", st)
+st = status({fields = {state = S.DONE, totalLiters = 70, reserve = true, statusKey = "uwm_error_noMoney"}})
+check("PAGE-024 PAGE-058 done: amount, no 'reserved', no problem text", st == "Done, 70", st)
+st = status({fields = {state = S.CANCELLED, reserve = true, totalLiters = 20, totalRefund = 5}})
+check("PAGE-024 PAGE-058 ended: no 'reserved' any more, the refund still shows", st == "Ended, 20, 5 refunded", st)
+st = status({fields = {state = S.DECLINED, reserve = true}})
+check("PAGE-024 PAGE-058 declined: no 'reserved'", st == "Declined", st)
 
 -- PAGE-026 .. PAGE-028
 x = inv({ft = FT.ELECTRICCHARGE, liters = 900, discount = 5, rep = 1})
@@ -232,29 +230,9 @@ local f2 = newFrame()
 f2:updateSummary(M, 1)
 check("PAGE-030 shown on the cards", f2.sumValue[1].text == "2" and f2.sumSub[4].text == "at the depot")
 
--- PAGE-040 .. PAGE-044
+-- PAGE-043 / PAGE-044 (the older table rows are retired)
 local wanted = UWMListing.new()
 wanted.id, wanted.farmId, wanted.kind, wanted.fillTypeIndex, wanted.liters, wanted.remaining, wanted.pricePer1000 = 3, 2, UWMListing.KIND.WANTED, FT.MANURE, 500, 200, 9
-local row, idx, color = UWMFrame.getMarketRow(wanted)
-check("PAGE-040 a buy order on the market: 'Wanted', 'Money', orange", row[2] == "Wanted" and row[7] == "Money" and idx == 2 and color == UWMFrame.COLOR_WARN)
-wanted.state = LS.DONE
-row, idx, color = UWMFrame.getOrderRow(wanted)
-check("PAGE-041 complete: left '-', gray", row[4] == "-" and row[8] == "Complete" and row[6] == "0" and color == UWMFrame.COLOR_DIM and idx == 8)
-wanted.state = LS.CANCELLED
-row, idx, color = UWMFrame.getOrderRow(wanted)
-check("PAGE-041 withdrawn: orange", row[8] == "Withdrawn" and color == UWMFrame.COLOR_WARN)
-wanted.state = LS.OPEN
-row, idx, color = UWMFrame.getOrderRow(wanted)
-check("PAGE-041 open: green", row[8] == "Open" and color == UWMFrame.COLOR_GOOD and row[4] == "200")
-x = inv({ft = FT.ELECTRICCHARGE, liters = 50})
-x.id, x.createdDay, x.state, x.owedLiters = 4, 2, S.ACTIVE, 0
-row = UWMFrame.getDealRow(x, 2)
-check("PAGE-042 a deal row: number, day, farm, good, liters, amount, Bought, status", row[1] == "UWM-004" and row[2] == "Day 2" and row[3] == "Farm1"
-    and row[4] == "Electricity" and row[5] == "50" and row[6] == "0.5" and row[7] == "Bought" and row[8] == "0 delivered")
-check("PAGE-042 the seller's deal row says Sold", UWMFrame.getDealRow(x, 1)[7] == "Sold")
-check("PAGE-042 an open electricity deal has nothing to collect", UWMFrame.getOpenDealRow(x, 2)[5] == "-")
-x.fillTypeIndex, x.owedLiters = FT.MANURE, 30
-check("PAGE-042 the buyer's open deal: liters to collect", UWMFrame.getOpenDealRow(x, 2)[5] == "30" and UWMFrame.getOpenDealRow(x, 2)[1] == "Farm1")
 wanted.discountPercent = 10
 card = UWMFrame.getListingCard(wanted, 1)
 check("PAGE-043 another farm's buy order: farm, held money, discount, pickup; 'Wanted' in blue", card.title == "Manure  -  200 of 500 left"

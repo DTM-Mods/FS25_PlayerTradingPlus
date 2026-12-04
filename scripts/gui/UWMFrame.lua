@@ -20,11 +20,6 @@ UWMFrame.SUB_MARKET = 1
 UWMFrame.SUB_MY_ORDERS = 2
 UWMFrame.SUB_MY_DEALS = 3
 
--- status colors (text color of the status cell; the other cells keep their profile color)
-UWMFrame.COLOR_GOOD = {0.47, 0.70, 0.06, 1}
-UWMFrame.COLOR_WARN = {0.91, 0.69, 0.13, 1}
-UWMFrame.COLOR_DIM = {0.55, 0.55, 0.55, 1}
-
 UWMFrame.instance = nil
 
 local STATE = UWMInvoice.STATE
@@ -253,23 +248,6 @@ function UWMFrame.getRepeatText(invoice)
     return getText("uwm_repeat_once")
 end
 
--- "Slurry, 10,000 l (you buy)"
-function UWMFrame.getDescriptionText(invoice, farmId)
-    local UWM = PlayerTradingPlus
-    local amount
-    if invoice.amountMode == UWMInvoice.AMOUNT.ALL then
-        amount = getText("uwm_amount_all")
-    else
-        amount = UWM.formatAmount(invoice.fillTypeIndex, invoice.liters)
-    end
-    local key = invoice.buyerFarmId == farmId and "uwm_cell_descBuy" or "uwm_cell_descSell"
-    local text = string.format(getText(key), UWM.getGoodName(invoice.fillTypeIndex), amount)
-    if invoice.discountPercent > 0 then
-        text = text .. string.format(getText("uwm_cell_discount"), UWMManager.formatPercent(invoice.discountPercent))
-    end
-    return text
-end
-
 -- money of the invoice: the agreed total, or what was paid so far for "all of it"
 function UWMFrame.getAmountText(invoice)
     if invoice.amountMode == UWMInvoice.AMOUNT.FIXED then
@@ -303,7 +281,8 @@ function UWMFrame.getStatusText(invoice, farmId)
         end
     end
 
-    if invoice.reserve and invoice.state ~= STATE.DONE then
+    -- PAGE-058: a declined, ended or done invoice holds nothing
+    if invoice.reserve and (invoice.state == STATE.PENDING or invoice.state == STATE.ACTIVE) then
         table.insert(parts, getText("uwm_status_reserved"))
     end
     if invoice.totalRefund > 0 then
@@ -314,31 +293,6 @@ function UWMFrame.getStatusText(invoice, farmId)
     end
 
     return table.concat(parts, ", ")
-end
-
-function UWMFrame.getStatusColor(invoice, farmId)
-    if invoice.state == STATE.PENDING then
-        return invoice.creatorFarmId ~= farmId and UWMFrame.COLOR_WARN or nil
-    elseif invoice.state == STATE.ACTIVE then
-        if invoice.statusKey ~= "" or (not invoice:getIsElectricity() and invoice.owedLiters > 0.5) then
-            return UWMFrame.COLOR_WARN
-        end
-        return UWMFrame.COLOR_GOOD
-    end
-    return UWMFrame.COLOR_DIM
-end
-
--- INCOMING / OUTGOING: # | day | farm | description | repeats | status | amount
-function UWMFrame.getInvoiceRow(invoice, farmId)
-    return {
-        UWMFrame.getInvoiceNumber(invoice),
-        UWMFrame.getDayText(invoice.createdDay),
-        UWMManager.getFarmName(invoice:getOtherFarmId(farmId)),
-        UWMFrame.getDescriptionText(invoice, farmId),
-        UWMFrame.getRepeatText(invoice),
-        UWMFrame.getStatusText(invoice, farmId),
-        UWMFrame.getAmountText(invoice)
-    }, 6, UWMFrame.getStatusColor(invoice, farmId)
 end
 
 -- an invoice as a card (Player Trading+ page, user OK'd mock-up previews/menu_v4_incoming.png):
@@ -423,21 +377,6 @@ function UWMFrame.getListingTypeText(listing)
     return getText(listing:getIsOffer() and "uwm_type_forSale" or "uwm_type_wanted")
 end
 
--- MARKET: farm | type | product | left | of | price | held
-function UWMFrame.getMarketRow(listing)
-    local UWM = PlayerTradingPlus
-    local ft = listing.fillTypeIndex
-    return {
-        UWMManager.getFarmName(listing.farmId),
-        UWMFrame.getListingTypeText(listing),
-        UWM.getGoodName(ft),
-        UWM.formatAmount(ft, listing.remaining),
-        UWM.formatAmount(ft, listing.liters),
-        UWMFrame.getPriceText(ft, listing.pricePer1000),
-        getText(listing:getIsOffer() and "uwm_held_stock" or "uwm_held_money")
-    }, 2, listing:getIsOffer() and UWMFrame.COLOR_GOOD or UWMFrame.COLOR_WARN
-end
-
 function UWMFrame.getListingStatusText(listing)
     if listing.state == LSTATE.OPEN then
         return getText("uwm_listing_open")
@@ -445,63 +384,6 @@ function UWMFrame.getListingStatusText(listing)
         return getText("uwm_listing_done")
     end
     return getText("uwm_listing_withdrawn")
-end
-
--- MY ORDERS: # | type | product | left | of | deals | price | status
-function UWMFrame.getOrderRow(listing)
-    local UWM = PlayerTradingPlus
-    local ft = listing.fillTypeIndex
-    local color = UWMFrame.COLOR_GOOD
-    if listing.state == LSTATE.DONE then
-        color = UWMFrame.COLOR_DIM
-    elseif listing.state == LSTATE.CANCELLED then
-        color = UWMFrame.COLOR_WARN
-    end
-    return {
-        UWMFrame.getListingNumber(listing),
-        UWMFrame.getListingTypeText(listing),
-        UWM.getGoodName(ft),
-        listing:getIsOpen() and UWM.formatAmount(ft, listing.remaining) or "-",
-        UWM.formatAmount(ft, listing.liters),
-        tostring(listing.trades),
-        UWMFrame.getPriceText(ft, listing.pricePer1000),
-        UWMFrame.getListingStatusText(listing)
-    }, 8, color
-end
-
--- MY DEALS: # | day | farm | product | volume | amount | you | status
-function UWMFrame.getDealRow(invoice, farmId)
-    local UWM = PlayerTradingPlus
-    return {
-        UWMFrame.getInvoiceNumber(invoice),
-        UWMFrame.getDayText(invoice.createdDay),
-        UWMManager.getFarmName(invoice:getOtherFarmId(farmId)),
-        UWM.getGoodName(invoice.fillTypeIndex),
-        UWM.formatAmount(invoice.fillTypeIndex, invoice.liters),
-        UWMFrame.getAmountText(invoice),
-        getText(invoice.buyerFarmId == farmId and "uwm_role_bought" or "uwm_role_sold"),
-        UWMFrame.getStatusText(invoice, farmId)
-    }, 8, UWMFrame.getStatusColor(invoice, farmId)
-end
-
--- MARKET, lower panel: farm | product | volume | amount | to collect
-function UWMFrame.getOpenDealRow(invoice, farmId)
-    local UWM = PlayerTradingPlus
-    local ft = invoice.fillTypeIndex
-    local toCollect = "-"
-    if not invoice:getIsElectricity() then
-        toCollect = UWM.formatAmount(ft, invoice.owedLiters)
-        if invoice.sellerFarmId == farmId then
-            toCollect = string.format(getText("uwm_cell_theyCollect"), toCollect)
-        end
-    end
-    return {
-        UWMManager.getFarmName(invoice:getOtherFarmId(farmId)),
-        UWM.getGoodName(ft),
-        UWM.formatAmount(ft, invoice.liters),
-        UWMFrame.getAmountText(invoice),
-        toCollect
-    }
 end
 
 -- a standing order as a card (mock-up previews/menu_v5_standing.png): market = other farms' orders, pill = for sale /
@@ -552,13 +434,6 @@ function UWMFrame.getListingCard(listing, farmId)
         amount = UWMFrame.getPriceText(ft, listing.pricePer1000)
     }
 end
-
-UWMFrame.BOARD_COLUMNS = {
-    [UWMFrame.SUB_MY_ORDERS] = {"uwm_column_order", "uwm_column_type", "uwm_column_product", "uwm_column_left", "uwm_column_of",
-        "uwm_column_deals", "uwm_column_price", "uwm_column_status"},
-    [UWMFrame.SUB_MY_DEALS] = {"uwm_column_number", "uwm_column_day", "uwm_column_farm", "uwm_column_product", "uwm_column_volume",
-        "uwm_column_amount", "uwm_column_you", "uwm_column_status"}
-}
 
 ----------------------------------------------------------------------------------------------------------------
 -- Frame
@@ -855,21 +730,6 @@ end
 
 function UWMFrame:getNumberOfItemsInSection(list, section)
     return #self:getItems(list)
-end
-
-local function fillCells(cell, texts, colorIndex, color)
-    for i, text in ipairs(texts) do
-        local element = cell:getAttribute("c" .. i)
-        if element ~= nil then
-            element:setText(text)
-            if element.setTextColor ~= nil and element.textColor ~= nil then
-                -- remember the profile color once, cells are reused for other rows
-                element.uwmDefaultColor = element.uwmDefaultColor or {unpack(element.textColor)}
-                local c = (i == colorIndex and color) or element.uwmDefaultColor
-                element:setTextColor(c[1], c[2], c[3], c[4])
-            end
-        end
-    end
 end
 
 function UWMFrame.fillInvoiceCard(cell, card)
