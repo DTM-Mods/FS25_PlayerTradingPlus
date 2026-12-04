@@ -11,13 +11,6 @@ local function getText(key)
     return PlayerTradingPlus.getText(key)
 end
 
-local function parseNumber(text)
-    if text == nil then
-        return nil
-    end
-    return tonumber((text:gsub("[%s,'%%]", "")))
-end
-
 function UWMApproveDialog.new(target, customMt)
     return MessageDialog.new(target, customMt or UWMApproveDialog_mt)
 end
@@ -78,7 +71,7 @@ function UWMApproveDialog:getDiscount()
     if text == nil or text:match("^%s*$") then
         return 0
     end
-    local percent = parseNumber(text)
+    local percent = UWMWizard.parseNumber(text, true)
     if percent == nil or percent < 0 or percent >= 100 then
         return nil
     end

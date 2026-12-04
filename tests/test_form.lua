@@ -207,6 +207,20 @@ check("FORM-017 no depot: 'Player Trading+ Depot'", form.depotName.text == "Play
 DEPOT = newDepot(1, 0)
 form.qtyInput.text = "3'000"
 check("FORM-020 ... and apostrophes and spaces", near(form:getForm().liters, 3000) and (function() form.qtyInput.text = "1 500" return near(form:getForm().liters, 1500) end)())
+-- FORM-023: one rule for commas everywhere
+local P = UWMWizard.parseNumber
+check("FORM-023 a comma before exactly three digits separates thousands", P("2,500") == 2500 and P("1,234,567") == 1234567
+    and P("1,234.5") == 1234.5 and P("1 234,567") == 1234567)
+check("FORM-023 any other comma is a decimal comma", P("1,5") == 1.5 and P("12,25") == 12.25 and P("0,1234") == 0.1234 and P(",5") == 0.5,
+    tostring(P("1,5")))
+check("FORM-023 what isn't a number is nil", P("1,5,5") == nil and P("5,") == nil and P("1.2.3") == nil and P("abc") == nil and P(nil) == nil
+    and P("5 %") == nil and P("5 %", true) == 5)
+form.qtyInput.text = "1,234,567"
+form.priceInput.text = "12,25"
+check("FORM-023 the form reads its boxes the same way", near(form:getForm().liters, 1234567) and near(form:getForm().pricePer1000, 12.25))
+form.discountInput.text = "1,5"
+check("FORM-023 the form's discount: '1,5' is 1.5 %", near(form:getForm().discountPercent, 1.5), tostring(form:getForm().discountPercent))
+form.qtyInput.text, form.priceInput.text, form.discountInput.text = "1 500", "100", ""
 local pf = {mode = F.BILL, otherFarmId = 2, fillTypeIndex = FT.LIQUIDMANURE, liters = 5, pricePer1000 = 1, isPallet = true}
 check("FORM-020 pallets of a good without pallets", UWMWizard.getFormError(pf) == "uwm_error_formNoGood")
 
@@ -368,8 +382,13 @@ ap.discountInput.text = "100"
 ap:onInputChanged()
 check("FORM-051 an invalid discount says so", ap.discountKey.text == T("uwm_error_badDiscount") and ap.totalValue.text == "200")
 local function discountOf(text) ap.discountInput.text = text return ap:getDiscount() end
-check("FORM-052 empty is 0; spaces, commas, apostrophes and % are dropped", discountOf("  ") == 0 and discountOf(" 5 %") == 5 and discountOf("1,5") == 15
-    and discountOf("2'0") == 20)
+check("FORM-052 empty is 0; spaces, apostrophes and % are dropped", discountOf("  ") == 0 and discountOf(" 5 %") == 5 and discountOf("2'0") == 20)
+check("FORM-052 FORM-023 a decimal comma: '1,5' is 1.5 %, not 15 %", discountOf("1,5") == 1.5 and discountOf("12,25 %") == 12.25, tostring(discountOf("1,5")))
+check("FORM-052 FORM-023 a thousands comma makes it 100 or more: refused", discountOf("1,500") == nil)
+ap.discountInput.text = "1,5"
+ap:onInputChanged()
+check("FORM-023 FORM-051 the totals show the decimal comma's discount", ap.discountKey.text == "Your discount 1.5 %" and ap.totalValue.text == "197",
+    ap.discountKey.text .. " / " .. ap.totalValue.text)
 check("FORM-052 under 0, 100 or more, or no number is invalid", discountOf("-1") == nil and discountOf("100") == nil and discountOf("abc") == nil
     and discountOf("99.9") == 99.9)
 rq.amountMode = UWMInvoice.AMOUNT.ALL
@@ -396,16 +415,16 @@ ap.closed = false
 ap:onClickBack()
 check("FORM-053 Back only closes", ap.closed and #sent == 2)
 
--- FORM-060 .. FORM-062: trading on a standing order
+-- FORM-061 .. FORM-064: trading on a standing order
 world()
 silo(1, {[FT.MANURE] = 2500.7})
 local wanted = UWMListing.new()
 wanted.id, wanted.farmId, wanted.kind, wanted.fillTypeIndex, wanted.liters, wanted.remaining, wanted.pricePer1000 = 6, 2, UWMListing.KIND.WANTED, FT.MANURE, 9000, 4000, 10
-check("FORM-060 selling: the smaller of what is left and the free stock, rounded down", UWMWizard.getTradeMax(wanted, 1) == 2500)
+check("FORM-063 selling: the smaller of what is left and the free stock, rounded down", UWMWizard.getTradeMax(wanted, 1) == 2500)
 reset()
 UWMWizard.startTrade(wanted)
 d = lastDialog()
-check("FORM-060 the prompt: left, price and the farm's free stock; the suggestion", d.kind == "text" and d.args[3] == "2500"
+check("FORM-063 FORM-064 the prompt: left, price and the farm's free stock; the suggestion", d.kind == "text" and d.args[3] == "2500"
     and d.args[4] == "How much do you want to sell them? 4000 still wanted, at 10 / 1,000 l.\nYou have 2500 free in stock.", d.args[4])
 d.args[1](nil, "0", true)
 check("FORM-061 an amount of 0 is refused", lastDialog().kind == "info" and lastDialog().args[1] == T("uwm_error_badAmount"))
@@ -420,13 +439,37 @@ check("FORM-062 the confirm box for selling", d.kind == "yesno" and d.args[3] ==
 d.args[1](nil, true)
 check("FORM-062 Yes sends the trade with the amount", sent[1].action == A.TRADE_LISTING and sent[1].data.listingId == 6 and sent[1].data.liters == 1200
     and sent[1].data.targetPlaceables == nil)
+-- more free stock than is still wanted: the suggestion is what is left, the prompt says the whole free stock
+wanted.remaining = 1000
+check("FORM-063 selling: no more than is left", UWMWizard.getTradeMax(wanted, 1) == 1000)
+reset()
+UWMWizard.startTrade(wanted)
+d = lastDialog()
+check("FORM-064 the prompt says the farm's whole free stock, not the suggestion", d.args[3] == "1000"
+    and d.args[4] == "How much do you want to sell them? 1000 still wanted, at 10 / 1,000 l.\nYou have 2500 free in stock.", d.args[4])
+-- a pallet buy order: the farm's pallets count, not what its storages hold (the server checks the same, ORD-013)
+silo(1, {[FT.HONEY] = 9000})
+newPallet(1, FT.HONEY, 700.5)
+newPallet(1, FT.HONEY, 500)
+newPallet(2, FT.HONEY, 3000)
+local palletWanted = UWMListing.new()
+palletWanted.id, palletWanted.farmId, palletWanted.kind, palletWanted.fillTypeIndex, palletWanted.liters, palletWanted.remaining = 8, 2, UWMListing.KIND.WANTED, FT.HONEY, 5000, 5000
+palletWanted.pricePer1000, palletWanted.isPallet = 10, true
+check("FORM-063 a pallet buy order: the farm's pallet stock, rounded down", UWMWizard.getTradeStock(palletWanted, 1) == 1200
+    and UWMWizard.getTradeMax(palletWanted, 1) == 1200, tostring(UWMWizard.getTradeMax(palletWanted, 1)))
+reset()
+UWMWizard.startTrade(palletWanted)
+d = lastDialog()
+check("FORM-064 a pallet buy order: the prompt says the pallet stock", d.args[3] == "1200" and contains(d.args[4], "You have 1200 free in stock."), d.args[4])
+palletWanted.isPallet = false
+check("FORM-063 the same good loose: the storage's free stock", UWMWizard.getTradeMax(palletWanted, 1) == 5000)
 local power = UWMListing.new()
 power.id, power.farmId, power.kind, power.fillTypeIndex, power.liters, power.remaining, power.pricePer1000 = 7, 2, UWMListing.KIND.OFFER, FT.ELECTRICCHARGE, 900, 800.6, 100
-check("FORM-060 buying: what is left, rounded down", UWMWizard.getTradeMax(power, 1) == 800)
+check("FORM-063 buying: what is left, rounded down", UWMWizard.getTradeMax(power, 1) == 800)
 local mine = powerUser(1, 0, 1000, "Bakery")
 reset()
 UWMWizard.startTrade(power)
-check("FORM-060 the buying prompt has no stock line", lastDialog().args[4] == "How much do you want to buy? 800.6 left, at 100 / 1,000 kWh.")
+check("FORM-064 the buying prompt has no stock line", lastDialog().args[4] == "How much do you want to buy? 800.6 left, at 100 / 1,000 kWh.")
 lastDialog().args[1](nil, "500", true)
 check("FORM-061 buying electricity asks for the productions", lastDialog().kind == "option")
 lastDialog().args[1](2)

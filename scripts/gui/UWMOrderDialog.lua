@@ -34,10 +34,7 @@ local function unitKey(fillTypeIndex, key)
 end
 
 local function parseNumber(text)
-    if text == nil then
-        return nil
-    end
-    return tonumber((text:gsub("[%s,']", "")))
+    return UWMWizard.parseNumber(text)
 end
 
 function UWMOrderDialog.new(target, customMt)

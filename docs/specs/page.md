@@ -93,6 +93,8 @@ page draws cards (PAGE-029).
 - **PAGE-055** Delete asks "Just this one" or "Everything finished (<n>)"; the second asks once more and clears the
   history (INV-046). "Delete finished" asks with the number and clears the history.
 - **PAGE-056** Every callback named in the page's and dialogs' GUI XML exists in their scripts.
+- **PAGE-057** That question names both kinds it clears: "Delete all <n> finished invoices and standing orders from your
+  history?", where n counts the farm's finished invoices and its own finished standing orders (PAGE-052).
 
 ## Details
 - **PAGE-060** An invoice's Details list: number and good, seller, buyer, the standing order it came from; ordered,

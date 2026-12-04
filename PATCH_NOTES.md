@@ -2,6 +2,17 @@
   <img src="https://raw.githubusercontent.com/DTM-Mods/.github/main/assets/patch-notes.jpg" alt="Patch notes" width="100%">
 </p>
 
+# 1.0.0.3
+
+- Fixed: a discount (or any number) typed with a decimal comma, such as "1,5", was read as 15 % instead of 1.5 %. A
+  comma before exactly three digits still separates thousands ("2,500"); any other comma is a decimal comma.
+- Fixed: selling to a standing buy order for pallet goods suggested an amount from your storages; it now counts your
+  pallets, as the trade itself does.
+- Fixed: selling to a standing order said "You have ... free in stock" with no more than the order still wanted; it now
+  shows all your free stock.
+- Fixed: the question before deleting everything finished now says it deletes finished standing orders too, not only
+  invoices.
+
 # 1.0.0.2
 
 - Description in GIANTS' ModHub layout (category, price, upkeep or hotkeys at the top).

@@ -36,11 +36,16 @@ invoice, approve a request (the Approve window) and trade on a standing order.
 - **FORM-020** The form is refused with a message for: no farm on an invoice (`uwm_error_formNoFarm`), goods that can't
   be traded or pallets of a good without pallets (`uwm_error_formNoGood`), no amount above 0 unless "all in stock" on an
   invoice (`uwm_error_badAmount`), no price of 0 or more (`uwm_error_badPrice`), a discount outside 0 to under 100
-  (`uwm_error_badDiscount`). Numbers may have spaces, commas and apostrophes.
+  (`uwm_error_badDiscount`). Numbers may have spaces, commas and apostrophes (read as FORM-023 says).
 - **FORM-021** Send closes the form and starts the confirm steps; a refused form stays open and sends nothing.
 - **FORM-022** A farm row shows the farm's name with the farm icon. A goods row shows the good's name, its icon and the
   game's price per 1,000; the Bulk and Pallet rows show "Bulk" / "Pallet", the good picked (or "Choose...") and an
   arrow.
+- **FORM-023** A number typed into the form, the Approve window or the trade and wizard boxes is read the same way
+  everywhere: spaces and apostrophes are dropped; a comma followed by exactly three digits separates thousands
+  ("2,500" is 2500, "1,234,567" is 1234567, "1,234.5" is 1234.5); a comma followed by any other number of digits is a
+  decimal comma ("1,5" is 1.5, "12,25" is 12.25); anything else that isn't a number (a second decimal point or comma,
+  a comma with no digit after it, letters) is no number.
 
 ## Confirm steps
 - **FORM-030** A bill goes straight to the confirm box; a request first asks for the buyer's electricity productions;
@@ -70,19 +75,24 @@ invoice, approve a request (the Approve window) and trade on a standing order.
 - **FORM-051** The totals show the subtotal "<amount> at <price>", "Your discount <percent> %" with the money off, the
   total, and the note that the buyer sees "<percent> % off"; "all in stock" shows no total; an invalid discount shows
   `uwm_error_badDiscount`.
-- **FORM-052** The discount may be empty (0), and may have spaces, commas, apostrophes and a percent sign; it must be
-  from 0 to under 100.
+- **FORM-052** The discount may be empty (0), and may have spaces, commas, apostrophes (FORM-023: "1,5" is 1.5 %) and a
+  percent sign; it must be from 0 to under 100.
 - **FORM-053** Approve with a valid discount closes the window and accepts with that discount; an invalid one shows a
   message. Decline closes the window and declines; Back only closes.
 
 ## Trading on a standing order
-- **FORM-060** The amount box suggests the most the farm can trade: what is left (buying), or the smaller of what is
-  left and the farm's free stock (selling), rounded down; the prompt shows what is left, the price and, when selling,
-  that suggestion as "You have <amount> free in stock".
+- ~~**FORM-060**~~ Retired in 1.0.0.3, replaced by FORM-063 and FORM-064 (selling suggested storage stock for a
+  pallet buy order, and the prompt showed the suggestion instead of the free stock).
 - **FORM-061** An amount of 0 or less, or more than is left, is refused with a message; buying electricity then asks for
   the productions.
 - **FORM-062** The confirm box reads "Buy <amount> of <good> from <farm> for <money>" or "Sell ... to ...", then the
   confirm text for depot goods or electricity; Yes sends the trade with the amount (and the productions when buying).
+- **FORM-063** The amount box suggests the most the farm can trade, rounded down: what is left (buying), or the smaller
+  of what is left and the farm's free stock for the order (selling). That free stock is what the server checks
+  (ORD-013): on a pallet buy order the farm's pallet stock of the good (PAL-003), otherwise its free stock in storage
+  (GOODS-013), rounded down.
+- **FORM-064** The prompt shows what is left and the price; when selling, it adds "You have <amount> free in stock"
+  with the farm's whole free stock for the order (FORM-063), even when that is more than is left.
 
 ## The older step-by-step wizard
 - **FORM-070** The step-by-step wizard (sell or buy, farm, good, amount, price, repeat, buyer's choices, confirm) and its

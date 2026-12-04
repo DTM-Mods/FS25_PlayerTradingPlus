@@ -250,13 +250,24 @@ function UWMWizard:askAmountMode()
     end, getText("uwm_wizard_title"), getText("uwm_wizard_amount"), options)
 end
 
-local function parseNumber(text)
+-- a typed number (form, Approve window, wizard): spaces and apostrophes are dropped (dropPercent: a % sign too).
+-- A comma followed by exactly three digits separates thousands ("2,500"); one followed by any other number of digits
+-- is a decimal comma ("1,5" = 1.5). Anything else is no number (nil).
+function UWMWizard.parseNumber(text, dropPercent)
     if text == nil then
         return nil
     end
-    local cleaned = text:gsub("[%s,']", "")
+    local cleaned = text:gsub(dropPercent and "[%s'%%]" or "[%s']", "")
+    cleaned = cleaned:gsub(",(%d+)", function(digits)
+        if #digits == 3 then
+            return digits
+        end
+        return "." .. digits
+    end)
     return tonumber(cleaned)
 end
+
+local parseNumber = UWMWizard.parseNumber
 
 function UWMWizard:askLiters()
     -- an offer can't be bigger than the free stock: suggest that
@@ -522,11 +533,16 @@ function UWMWizard:confirmListing()
     end, self, table.concat(lines, "\n"), getText("uwm_wizard_listingTitle"))
 end
 
+-- the farm's free stock for selling to the order, as the server checks it: its pallets on a pallet order
+function UWMWizard.getTradeStock(listing, farmId)
+    return math.max(math.floor(UWMManager.getHomeAvailable(farmId, listing.fillTypeIndex, listing.isPallet)), 0)
+end
+
 -- the most this farm can take / give on the order now
 function UWMWizard.getTradeMax(listing, farmId)
     local most = listing.remaining
     if not listing:getIsOffer() then
-        most = math.min(most, UWMStock.getAvailable(farmId, listing.fillTypeIndex, nil))
+        most = math.min(most, UWMWizard.getTradeStock(listing, farmId))
     end
     return math.max(math.floor(most), 0)
 end
@@ -539,7 +555,8 @@ function UWMWizard:askTradeAmount()
     local prompt = string.format(getText(listing:getIsOffer() and "uwm_wizard_tradeBuy" or "uwm_wizard_tradeSell"),
         UWM.formatAmount(ft, listing.remaining), UWMFrame.getPriceText(ft, listing.pricePer1000))
     if not listing:getIsOffer() then
-        prompt = prompt .. "\n" .. string.format(getText("uwm_wizard_tradeYouHave"), UWM.formatAmount(ft, most))
+        prompt = prompt .. "\n" .. string.format(getText("uwm_wizard_tradeYouHave"),
+            UWM.formatAmount(ft, UWMWizard.getTradeStock(listing, self.farmId)))
     end
 
     TextInputDialog.show(function(_, text, clickOk)

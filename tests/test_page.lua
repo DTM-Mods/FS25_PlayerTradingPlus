@@ -367,7 +367,8 @@ check("PAGE-055 Delete asks: just this one / everything finished (2)", d.kind ==
 d.args[1](1)
 check("PAGE-055 just this one", sent[1].action == A.DELETE and sent[1].data.invoiceId == f1.id)
 d.args[1](2)
-check("PAGE-055 everything: asks once more with the count", lastDialog().kind == "yesno" and lastDialog().args[3] == "Delete all 2 finished invoices from your history?"
+check("PAGE-055 PAGE-057 everything: asks once more with the count, naming invoices and standing orders", lastDialog().kind == "yesno"
+    and lastDialog().args[3] == "Delete all 2 finished invoices and standing orders from your history?"
     and #sent == 1)
 lastDialog().args[1](nil, true)
 check("PAGE-055 ... then clears the history", sent[2].action == A.CLEAR_HISTORY)
@@ -379,7 +380,8 @@ lastDialog().args[1](1)
 check("PAGE-055 a finished order: just this one deletes the order", sent[3].action == A.DELETE_LISTING and sent[3].data.listingId == 9)
 sent, dialogLog = {}, {}
 frame:onClickClearFinished()
-check("PAGE-055 Delete finished asks with the number", lastDialog().args[3] == "Delete all 2 finished invoices from your history?")
+check("PAGE-055 PAGE-057 Delete finished asks with the number, naming invoices and standing orders",
+    lastDialog().args[3] == "Delete all 2 finished invoices and standing orders from your history?", lastDialog().args[3])
 lastDialog().args[1](nil, true)
 check("PAGE-055 ... and clears the history", sent[1].action == A.CLEAR_HISTORY)
 dialogLog = {}
